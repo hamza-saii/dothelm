@@ -1,13 +1,15 @@
 ---
 name: git-workflow
-description: Git conventions for this repository - single main branch during the specification phase, small atomic commits, Conventional Commits messages. Use when committing or writing a commit message.
+description: Git conventions for this repository - short-lived branches from main merged through pull requests, small atomic commits, Conventional Commits messages. Use when committing or writing a commit message.
 ---
 
 # Git workflow
 
 ## Branching
 
-- Specification phase: a single branch, `master`. Revisit when code starts.
+- `main` is the default branch. Do not commit to it directly.
+- Create a short-lived branch from an up-to-date `main`, named `<type>/<topic>` (`docs/...`, `feat/...`, `fix/...`, `chore/...`).
+- Merge through a pull request focused on one change.
 - Commit or push only when the user asks.
 
 ## Commits
