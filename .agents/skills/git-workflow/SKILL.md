@@ -7,7 +7,7 @@ description: Git conventions for this repository - single main branch during the
 
 ## Branching
 
-- Specification phase: a single branch, `main`. Revisit when code starts.
+- Specification phase: a single branch, `master`. Revisit when code starts.
 - Commit or push only when the user asks.
 
 ## Commits
@@ -17,6 +17,7 @@ description: Git conventions for this repository - single main branch during the
   - types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`
   - summary ≤ 72 characters, no trailing period
   - body explains **why**, wrapped at 72 characters
+- Sign off every commit (`git commit -s`) — the project uses the DCO.
 - Never commit secrets, generated files or local settings (see `.gitignore`).
 
 Example:

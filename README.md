@@ -50,4 +50,4 @@ Details and sources: [market-study-2026-12-31.md](market-study-2026-12-31.md).
 
 ## License
 
-Not decided yet (recommendation: Apache-2.0 core with enterprise features in a separate folder — see the market study, section 7).
+[Apache-2.0](LICENSE) — see [docs/decisions/0002-license.md](docs/decisions/0002-license.md).

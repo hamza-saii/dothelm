@@ -38,9 +38,10 @@ There is **no code yet**. Work consists of research, specification and decisions
 1. **Language:** all repository content is written in **English**. Conversation with the user may be in French.
 2. **Principles:** apply the skills in `.agents/skills/` — especially `engineering-principles` (YAGNI, KISS, DRY, SOLID). When in doubt, choose the simplest option that solves today's need.
 3. **Facts:** the 2026 landscape moves fast. Mark unverified claims as such, cite sources, and never present an estimate as a fact.
-4. **Git:** single branch (`main`) during this phase. Small commits, [Conventional Commits](https://www.conventionalcommits.org/) messages. Commit or push only when the user asks.
+4. **Git:** single branch (`master`) during this phase. Small commits, [Conventional Commits](https://www.conventionalcommits.org/) messages. Commit or push only when the user asks.
 5. **Outward actions:** ask before publishing, pushing, sharing, deleting or overwriting anything.
-6. **Secrets:** never write API keys, tokens or personal data into the repository.
+6. **License:** Apache-2.0. Sign off commits (`git commit -s`, DCO). Never add AGPL/GPL code to the repository.
+7. **Secrets:** never write API keys, tokens or personal data into the repository.
 
 ## Skills
 

@@ -340,8 +340,8 @@ Re-check before any of these drives a decision.
 
 | # | Decision | Recommendation |
 |---|---|---|
-| D1 | Core license | Apache-2.0 + `ee/` |
-| D2 | Contributor policy | DCO with Apache (CLA only if dual licensing is ever wanted) |
+| D1 | Core license | **Decided: Apache-2.0** ([ADR 0002](docs/decisions/0002-license.md)) |
+| D2 | Contributor policy | **Decided: DCO** ([ADR 0002](docs/decisions/0002-license.md)) |
 | D3 | First persona | Solo developer with a portfolio of repos |
 | D4 | First specification artifact | The task schema and its state machine, written in OpenSpec format (the project uses its own spec layer from day one) |
 | D5 | Project name | **Decided: dothelm** ([ADR 0001](docs/decisions/0001-project-name.md)) |
