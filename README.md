@@ -48,6 +48,18 @@ Details and sources: [market-study-2026-12-31.md](market-study-2026-12-31.md).
 | [reports/](reports/) | Source research reports |
 | [AGENTS.md](AGENTS.md) | Instructions for AI agents working on this repository |
 
+## Contributing
+
+Feedback on the specification is welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). For security issues, see [SECURITY.md](SECURITY.md).
+
+## Support
+
+If you find dothelm useful:
+
+- [Sponsor the project](https://github.com/sponsors/hamza-saii) on GitHub Sponsors.
+- Star the repository to help others discover it.
+- Share ideas in [Discussions](https://github.com/hamza-saii/dothelm/discussions) or report problems in [Issues](https://github.com/hamza-saii/dothelm/issues).
+
 ## License
 
 [Apache-2.0](LICENSE) — see [docs/decisions/0002-license.md](docs/decisions/0002-license.md).
