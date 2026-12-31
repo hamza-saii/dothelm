@@ -1,6 +1,6 @@
 # Project naming
 
-**Date:** 31 December 2026 · **Status:** shortlist, no name chosen.
+**Date:** 31 December 2026 · **Status:** decided — **dothelm** ([ADR 0001](docs/decisions/0001-project-name.md)).
 
 ## Brief
 
@@ -55,8 +55,8 @@ Limits:
 
 ## Next steps
 
-1. User picks 1–3 favourites.
-2. Trademark search on the favourites (EUIPO/INPI for France and the EU, USPTO, WIPO Global Brand Database) in software classes 9 and 42.
+1. ~~User picks a name~~ — **dothelm** chosen on 2026-12-31.
+2. Trademark search on dothelm (EUIPO/INPI for France and the EU, USPTO, WIPO Global Brand Database) in software classes 9 and 42.
 3. Check whether the `.com` is for sale, if wanted.
 4. Reserve the domain(s), the GitHub organisation and the package names together.
 

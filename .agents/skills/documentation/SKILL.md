@@ -12,7 +12,7 @@ description: Documentation rules - English only, concise, audience-first, decisi
 - Short sentences, active voice, concrete words. Tables for comparisons.
 - One topic per document; link instead of repeating (single source of truth).
 - Date research documents, cite sources inline, and mark confidence (verified / single source / conflicting). Never present an estimate as a fact.
-- Do not edit source research in `reports/` or `research_notes/`; write a new document that supersedes it and say so.
+- Do not edit source research in `reports/`; write a new document that supersedes it and say so.
 
 ## Decision records (ADR)
 

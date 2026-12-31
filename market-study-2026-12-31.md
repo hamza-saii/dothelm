@@ -4,10 +4,10 @@
 
 This document merges two independent studies run on the same brief on 31 December 2026:
 
-- **Study A (Claude):** six parallel research notes plus a synthesis — [reports/AI dev automation market study.md](reports/AI%20dev%20automation%20market%20study.md), notes in [research_notes/AI dev automation market study/](research_notes/AI%20dev%20automation%20market%20study/).
+- **Study A (Claude):** six parallel research notes plus a synthesis — [reports/AI dev automation market study.md](reports/AI%20dev%20automation%20market%20study.md). Its six raw research notes were removed after synthesis (still in Git history).
 - **Study B (Gemini Deep Research):** [reports/market-study-ai-dev-automation-2026-12.md](reports/market-study-ai-dev-automation-2026-12.md).
 
-Both source reports keep their inline citations; this document cites them as **[A]** and **[B]**. It supersedes the preliminary study [automatisation-dev-etude-outils-2026-12-28.md](automatisation-dev-etude-outils-2026-12-28.md).
+Both source reports keep their inline citations; this document cites them as **[A]** and **[B]**. It supersedes the preliminary study of 2026-12-28 (removed; still in Git history), whose errors are listed in section 10.
 
 **Confidence markers**
 
@@ -344,4 +344,4 @@ Re-check before any of these drives a decision.
 | D2 | Contributor policy | DCO with Apache (CLA only if dual licensing is ever wanted) |
 | D3 | First persona | Solo developer with a portfolio of repos |
 | D4 | First specification artifact | The task schema and its state machine, written in OpenSpec format (the project uses its own spec layer from day one) |
-| D5 | Project name | See the naming shortlist |
+| D5 | Project name | **Decided: dothelm** ([ADR 0001](docs/decisions/0001-project-name.md)) |

@@ -1,4 +1,4 @@
-# AGENTS.md
+# AGENTS.md — dothelm
 
 Shared instructions for every AI agent working in this repository (Claude Code, Gemini CLI, Codex, OpenCode, or any tool that reads `AGENTS.md`). Tool-specific files (`CLAUDE.md`, `GEMINI.md`) import this file and only add what is specific to their tool.
 
@@ -9,7 +9,7 @@ An open-source, extensible, human-in-the-loop platform that advances a portfolio
 - **Kernel:** a task model, a state machine, category routing, human gates, a cost ledger.
 - **Adapters (replaceable):** spec tool (OpenSpec first), board (own board, then GitHub Issues, then Plane), executor (git worktree first), execution agents (OpenCode, Claude Code, Codex), model providers (BYOK).
 - **Workflow:** human validates the spec → AI breaks it into tasks → human moves tasks to *todo* → AI routes each task to an agent by category → agent executes → human (or AI) validates.
-- **Name:** not chosen yet — see [naming.md](naming.md).
+- **Name:** **dothelm** — see [README.md](README.md) and [docs/decisions/0001-project-name.md](docs/decisions/0001-project-name.md).
 
 ## Current phase: specification
 
@@ -17,20 +17,21 @@ There is **no code yet**. Work consists of research, specification and decisions
 
 - Do not scaffold code, pick frameworks or create build files unless the user asks.
 - Do not decide on the user's behalf: list options with a recommendation, then let the user decide. Record decisions in the relevant document.
-- Reference material: [market-study-2026-12-31.md](market-study-2026-12-31.md) (merged market study, supersedes the 2026-12-28 preliminary study).
+- Reference material: [market-study-2026-12-31.md](market-study-2026-12-31.md) (merged market study).
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
+| `README.md` | Project description, motivation, name |
 | `AGENTS.md` | This file — shared agent instructions |
 | `CLAUDE.md`, `GEMINI.md` | Tool-specific entry points (import this file) |
 | `.agents/skills/` | Canonical skills (Agent Skills / `SKILL.md` format) |
 | `.claude/skills`, `.gemini/skills` | Symlinks to `.agents/skills/` |
 | `market-study-2026-12-31.md` | Merged market study |
-| `naming.md` | Name research and shortlist |
-| `reports/`, `research_notes/` | Source research (do not edit; add new files instead) |
-| `automatisation-dev-etude-outils-2026-12-28.md` | Preliminary study (French, historical) |
+| `naming.md` | Name research |
+| `docs/decisions/` | Decision records (ADR) |
+| `reports/` | Source research reports (do not edit; add new files instead) |
 
 ## Rules
 
