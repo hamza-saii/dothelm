@@ -31,6 +31,7 @@ There is **no code yet**. Work consists of research, specification and decisions
 | `market-study-2026-12-31.md` | Merged market study |
 | `naming.md` | Name research |
 | `docs/decisions/` | Decision records (ADR) |
+| `.devcontainer/` | Development environment (Dev Container); add tools here, pinned, one at a time |
 | `reports/` | Source research reports (do not edit; add new files instead) |
 
 ## Rules

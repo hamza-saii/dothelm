@@ -1,0 +1,14 @@
+{
+  "name": "dothelm",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    "DISABLE_AUTOUPDATER": "1",
+    "OPENCODE_CONFIG": "/etc/dothelm/opencode.json"
+  },
+  "mounts": [
+    "source=dothelm-claude-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    "source=dothelm-gemini-${devcontainerId},target=/home/vscode/.gemini,type=volume"
+  ]
+}
