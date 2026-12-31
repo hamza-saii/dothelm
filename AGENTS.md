@@ -1,0 +1,55 @@
+# AGENTS.md
+
+Shared instructions for every AI agent working in this repository (Claude Code, Gemini CLI, Codex, OpenCode, or any tool that reads `AGENTS.md`). Tool-specific files (`CLAUDE.md`, `GEMINI.md`) import this file and only add what is specific to their tool.
+
+## Project
+
+An open-source, extensible, human-in-the-loop platform that advances a portfolio of projects by automating development with AI agents.
+
+- **Kernel:** a task model, a state machine, category routing, human gates, a cost ledger.
+- **Adapters (replaceable):** spec tool (OpenSpec first), board (own board, then GitHub Issues, then Plane), executor (git worktree first), execution agents (OpenCode, Claude Code, Codex), model providers (BYOK).
+- **Workflow:** human validates the spec → AI breaks it into tasks → human moves tasks to *todo* → AI routes each task to an agent by category → agent executes → human (or AI) validates.
+- **Name:** not chosen yet — see [naming.md](naming.md).
+
+## Current phase: specification
+
+There is **no code yet**. Work consists of research, specification and decisions.
+
+- Do not scaffold code, pick frameworks or create build files unless the user asks.
+- Do not decide on the user's behalf: list options with a recommendation, then let the user decide. Record decisions in the relevant document.
+- Reference material: [market-study-2026-12-31.md](market-study-2026-12-31.md) (merged market study, supersedes the 2026-12-28 preliminary study).
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `AGENTS.md` | This file — shared agent instructions |
+| `CLAUDE.md`, `GEMINI.md` | Tool-specific entry points (import this file) |
+| `.agents/skills/` | Canonical skills (Agent Skills / `SKILL.md` format) |
+| `.claude/skills`, `.gemini/skills` | Symlinks to `.agents/skills/` |
+| `market-study-2026-12-31.md` | Merged market study |
+| `naming.md` | Name research and shortlist |
+| `reports/`, `research_notes/` | Source research (do not edit; add new files instead) |
+| `automatisation-dev-etude-outils-2026-12-28.md` | Preliminary study (French, historical) |
+
+## Rules
+
+1. **Language:** all repository content is written in **English**. Conversation with the user may be in French.
+2. **Principles:** apply the skills in `.agents/skills/` — especially `engineering-principles` (YAGNI, KISS, DRY, SOLID). When in doubt, choose the simplest option that solves today's need.
+3. **Facts:** the 2026 landscape moves fast. Mark unverified claims as such, cite sources, and never present an estimate as a fact.
+4. **Git:** single branch (`main`) during this phase. Small commits, [Conventional Commits](https://www.conventionalcommits.org/) messages. Commit or push only when the user asks.
+5. **Outward actions:** ask before publishing, pushing, sharing, deleting or overwriting anything.
+6. **Secrets:** never write API keys, tokens or personal data into the repository.
+
+## Skills
+
+| Skill | Use when |
+|---|---|
+| `engineering-principles` | Designing, writing or reviewing anything: YAGNI, KISS, DRY, SOLID, separation of concerns |
+| `spec-driven-workflow` | Writing specs, breaking work into tasks, defining acceptance criteria |
+| `adapter-architecture` | Designing the kernel, an adapter interface or a plugin boundary |
+| `testing` | Writing or planning tests |
+| `code-review` | Reviewing a change, a spec or a document |
+| `security-baseline` | Anything touching credentials, execution of agents, dependencies or licenses |
+| `git-workflow` | Committing, writing commit messages |
+| `documentation` | Writing docs, ADRs, READMEs |
