@@ -819,6 +819,7 @@ summary { cursor: pointer; color: var(--primary-ink); font-weight: 500; }
   .quick-pick { display: none; }
   .figs { grid-template-columns: minmax(0, 1fr); }
 }
+button:disabled { opacity: .5; cursor: not-allowed; }
 </style>
 </head>
 <body>
@@ -888,20 +889,48 @@ const ICONS = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   gridView: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
   tableView: '<path d="M3 6h18M3 12h18M3 18h18M8 6v12"/>',
-  close: '<path d="M18 6 6 18M6 6l12 12"/>'
+  close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+  spark: '<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/>',
+  archive: '<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  arrowRight: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'
 };
 const ico = (name, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 
 const DAYS = ['25 Dec', '26 Dec', '27 Dec', '28 Dec', '29 Dec', '30 Dec', '31 Dec'];
 const STATES = { proposed: 'Proposed', todo: 'To do', progress: 'In progress', review: 'Review', done: 'Done' };
+const PHASES = { specification: 'Specification', realisation: 'Realisation' };
+const SPEC_STAGES = {
+  brainstorming: { label: 'Brainstorming', sub: 'Optional', artifact: 'Brief', next: 'requirements', prev: null },
+  requirements: { label: 'Requirements', sub: 'What to build', artifact: 'Requirements', next: 'design', prev: 'brainstorming' },
+  design: { label: 'Design', sub: 'How to build it', artifact: 'Design', next: 'tasks', prev: 'requirements' },
+  tasks: { label: 'Tasks', sub: 'Breakdown', artifact: 'Task list', next: 'approved', prev: 'design' },
+  approved: { label: 'Approved', sub: '→ Realisation', artifact: 'Approved spec', next: null, prev: 'tasks' }
+};
 const CATS = ['dev', 'frontend', 'docs', 'book'];
 
 const P = {
-  'shop-api': { about: 'Orders and payments API', repo: 'dotland/shop-api', specAdapter: 'OpenSpec', status: 'Active', tokens: [820, 640, 910, 300, 1120, 760, 450], spent: 51.4, budget: 60 },
-  'mobile-app': { about: 'Customer mobile application', repo: 'dotland/mobile-app', specAdapter: 'OpenSpec', status: 'Active', tokens: [540, 610, 380, 720, 690, 850, 500], spent: 38.75, budget: 50 },
-  'docs-site': { about: 'Public product documentation', repo: 'dotland/docs-site', specAdapter: 'OpenSpec', status: 'Active', tokens: [120, 90, 0, 210, 160, 80, 140], spent: 6.1, budget: 20 },
-  'field-guide': { about: 'Illustrated book on birds', repo: 'dotland/field-guide', specAdapter: 'Markdown', status: 'Active', tokens: [60, 0, 110, 90, 40, 70, 30], spent: 3.2, budget: 15 }
+  'invoice-bot': { about: 'Invoice extraction and reconciliation', repo: 'dotland/invoice-bot', specAdapter: 'OpenSpec', phase: 'specification', status: 'running', tokens: [90, 140, 210, 180, 260, 190, 220], spent: 8.4, budget: 40 },
+  'shop-api': { about: 'Orders and payments API', repo: 'dotland/shop-api', specAdapter: 'OpenSpec', phase: 'realisation', status: 'running', tokens: [820, 640, 910, 300, 1120, 760, 450], spent: 51.4, budget: 60 },
+  'mobile-app': { about: 'Customer mobile application', repo: 'dotland/mobile-app', specAdapter: 'OpenSpec', phase: 'realisation', status: 'running', tokens: [540, 610, 380, 720, 690, 850, 500], spent: 38.75, budget: 50 },
+  'docs-site': { about: 'Public product documentation', repo: 'dotland/docs-site', specAdapter: 'OpenSpec', phase: 'realisation', status: 'running', tokens: [120, 90, 0, 210, 160, 80, 140], spent: 6.1, budget: 20 },
+  'field-guide': { about: 'Illustrated book on birds', repo: 'dotland/field-guide', specAdapter: 'Kiro Markdown', phase: 'realisation', status: 'stand_by', tokens: [60, 0, 110, 90, 40, 70, 30], spent: 3.2, budget: 15 }
 };
+
+let S = [
+  { id: 11, p: 'invoice-bot', code: 'SPEC-01', title: 'Core MVP: invoice ingestion & matching', stage: 'brainstorming', gate: 'awaiting_approval', wait: 2, cost: 1.1, plannedTasks: 0, summary: 'Explore scope: PDF & email ingestion in scope; multi-currency tax filing out of scope for v1.', questions: ['Support Gmail/IMAP polling in v1 or start with manual upload?'] },
+  { id: 12, p: 'invoice-bot', code: 'SPEC-02', title: 'PDF & receipt line-item extraction', stage: 'requirements', gate: 'drafting', cost: 1.6, plannedTasks: 0, summary: 'Drafting WHEN/THEN requirements for confidence scoring and fallback to human review.', questions: [] },
+  { id: 13, p: 'invoice-bot', code: 'SPEC-03', title: 'Bank reconciliation matching rules', stage: 'design', gate: 'awaiting_approval', wait: 1, cost: 2.3, plannedTasks: 0, summary: 'Rule engine port + deterministic fuzzy matcher; zero vendor lock-in.', questions: ['Keep tolerance window configurable per bank account?'] },
+  { id: 14, p: 'invoice-bot', code: 'SPEC-04', title: 'CSV export and webhook notifications', stage: 'tasks', gate: 'awaiting_approval', wait: 4, cost: 1.9, plannedTasks: 2, summary: 'Broken down into 2 small, verifiable tasks (dev + docs) ready to hand off to Realisation.', questions: [] },
+  { id: 21, p: 'shop-api', code: 'SPEC-01', title: 'Orders, payments & refunds core', stage: 'approved', gate: 'approved', cost: 4.2, plannedTasks: 6, summary: 'Approved baseline specification traced to 6 tasks on the Realisation board.', questions: [] },
+  { id: 22, p: 'shop-api', code: 'SPEC-02', title: 'Subscription billing & proration', stage: 'design', gate: 'awaiting_approval', wait: 1, cost: 2.1, plannedTasks: 0, summary: 'Iterative v2 capability specified alongside ongoing Realisation tasks.', questions: ['Prorate mid-cycle upgrades immediately or on next invoice?'] },
+  { id: 31, p: 'mobile-app', code: 'SPEC-01', title: 'Cart, persistence & order status', stage: 'approved', gate: 'approved', cost: 3.5, plannedTasks: 5, summary: 'Approved baseline specification traced to 5 tasks on the Realisation board.', questions: [] },
+  { id: 32, p: 'mobile-app', code: 'SPEC-02', title: 'Offline catalogue browsing', stage: 'brainstorming', gate: 'drafting', cost: 0.6, plannedTasks: 0, summary: 'Exploring local cache size limits and sync conflict rules.', questions: [] },
+  { id: 41, p: 'docs-site', code: 'SPEC-01', title: 'Self-hosting & API documentation', stage: 'approved', gate: 'approved', cost: 0.9, plannedTasks: 3, summary: 'Approved documentation spec.', questions: [] },
+  { id: 51, p: 'field-guide', code: 'SPEC-01', title: 'Chapters 1–5 outline & style guide', stage: 'approved', gate: 'approved', cost: 0.8, plannedTasks: 2, summary: 'Approved editorial structure for bird chapters.', questions: [] }
+];
 
 const AGENT = {
   dev: 'Claude Code',
@@ -972,13 +1001,55 @@ const many = (n, one, more = one + 's') => n + ' ' + (n === 1 ? one : more);
 const initials = s => s.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tasks = (p, s) => T.filter(t => (!p || t.p === p) && (!s || t.state === s));
+const specsFor = (p, stage) => S.filter(s => (!p || s.p === p) && (!stage || s.stage === stage));
 const flagged = (p, f) => tasks(p, 'progress').filter(t => t.flag === f);
-const reviews = p => tasks(p, 'review').sort((a, b) => (b.wait || 0) - (a.wait || 0));
+const waitingSpecs = p => specsFor(p).filter(s => s.gate === 'awaiting_approval');
+// Everything a human must validate: specs and tasks together, oldest first.
+const reviews = p => [...waitingSpecs(p), ...tasks(p, 'review')].sort((a, b) => (b.wait || 0) - (a.wait || 0));
+const openAttr = x => x.stage ? `data-spec="${x.id}"` : `data-task="${x.id}"`;
+const waited = n => n ? 'Waiting ' + many(n, 'day') : 'Waiting since today';
+const gateChip = g => ({
+  approved: () => chip('good', 'Approved', 'check'),
+  awaiting_approval: () => chip('warn', 'Needs approval', 'clock'),
+  changes_requested: () => chip('info', 'Changes requested', 'bolt'),
+  drafting: () => chip('info', 'Drafting', 'bolt')
+}[g]());
+
+// "blocked" is computed: meant to run, but nothing can move by itself.
+function effectiveProjectStatus(k) {
+  const v = P[k];
+  if (v.status !== 'running') return { status: v.status, reasons: [] };
+  const reasons = [];
+  if (v.spent >= v.budget) reasons.push('Budget reached');
+  if (flagged(k, 'failed').length) reasons.push('Execution error');
+  if (flagged(k, 'input').length) reasons.push('Awaiting input');
+  if (waitingSpecs(k).length || tasks(k, 'review').length || tasks(k, 'proposed').length) reasons.push('Awaiting validation');
+  const canMove = tasks(k, 'todo').length || tasks(k, 'progress').some(t => !t.flag) ||
+    specsFor(k).some(s => s.gate === 'drafting' || s.gate === 'changes_requested');
+  const blocked = v.spent >= v.budget || (!canMove && reasons.length);
+  return blocked ? { status: 'blocked', reasons } : { status: 'running', reasons: [] };
+}
+
+function phaseChip(phase) {
+  return phase === 'specification'
+    ? chip('info', 'Specification', 'spark')
+    : chip('primary', 'Realisation', 'tasks');
+}
+
+function projectStatusChip(k) {
+  const { status, reasons } = effectiveProjectStatus(k);
+  if (status === 'running') return chip('good', 'Running', 'play');
+  if (status === 'stand_by') return chip('', 'Stand by', 'pause');
+  if (status === 'blocked') return chip(reasons.includes('Execution error') || reasons.includes('Budget reached') ? 'crit' : 'warn', `Blocked · ${reasons.join(', ')}`, 'alert');
+  if (status === 'completed') return chip('good', 'Completed', 'check');
+  return chip('', 'Archived', 'archive');
+}
 
 let cur = '';
 let projView = 'grid'; // 'grid' (data grid table) | 'cards'
+let specView = 'board'; // 'board' (Kanban) | 'table' (traceability)
 let projSearch = '';
-let projFilter = 'all'; // 'all' | 'review' | 'budget' | 'error'
+let projFilter = 'all'; // 'all' | 'specification' | 'realisation' | 'blocked' | 'stand_by' | 'review' | 'archived'
 let toastTimer;
 
 function toast(msg) {
@@ -1033,11 +1104,11 @@ const reviewList = p => {
       <span class="row-title">${esc(t.title)}</span>
       <div class="item-meta">
         ${!p ? chip('', t.p) : ''}
-        ${chip('primary', t.cat)}
-        <span class="soft">Waiting ${many(t.wait || 1, 'day')}</span>
+        ${t.stage ? chip('info', `Spec · ${SPEC_STAGES[t.stage].label}`, 'spark') : chip('primary', t.cat)}
+        <span class="soft">${waited(t.wait)}</span>
       </div>
     </div>
-    <button class="soft-btn sm" data-task="${t.id}">Review</button>
+    <button class="soft-btn sm" ${openAttr(t)}>Review</button>
   </li>`).join('')}</ul>`;
 };
 
@@ -1066,9 +1137,13 @@ function filteredProjects() {
   return Object.entries(P).filter(([k, v]) => {
     const q = projSearch.trim().toLowerCase();
     if (q && !k.toLowerCase().includes(q) && !v.about.toLowerCase().includes(q) && !v.repo.toLowerCase().includes(q)) return false;
-    if (projFilter === 'review') return tasks(k, 'review').length > 0;
-    if (projFilter === 'budget') return v.spent / Math.max(1, v.budget) >= CONFIG.budgetWarn / 100;
-    if (projFilter === 'error') return flagged(k, 'failed').length + flagged(k, 'input').length > 0;
+    const eff = effectiveProjectStatus(k);
+    if ((eff.status === 'archived') !== (projFilter === 'archived')) return false;
+    if (projFilter === 'specification') return v.phase === 'specification';
+    if (projFilter === 'realisation') return v.phase === 'realisation';
+    if (projFilter === 'blocked') return eff.status === 'blocked';
+    if (projFilter === 'stand_by') return eff.status === 'stand_by';
+    if (projFilter === 'review') return tasks(k, 'review').length > 0 || waitingSpecs(k).length > 0;
     return true;
   });
 }
@@ -1076,27 +1151,29 @@ function filteredProjects() {
 function projectsTable(entries) {
   if (!entries.length) return `<div style="padding:28px;text-align:center"><p class="soft">No projects match this filter.</p></div>`;
   return `<div class="scroll"><table class="grid">
-    <thead><tr><th>Project</th><th>Adapter</th><th>Progress / Review</th><th>Monthly Budget</th><th>Alerts</th><th style="text-align:right">Actions</th></tr></thead>
+    <thead><tr><th>Project</th><th>Phase</th><th>Status</th><th>Work</th><th>Monthly Budget</th><th style="text-align:right">Actions</th></tr></thead>
     <tbody>${entries.map(([k, v]) => {
       const rv = tasks(k, 'review').length;
       const pr = tasks(k, 'progress').length;
-      const err = flagged(k, 'failed').length;
+      const spWait = waitingSpecs(k).length;
       const pct = Math.round(v.spent / Math.max(1, v.budget) * 100);
+      const boardHref = v.phase === 'specification' ? `#/p/${k}/specs` : `#/p/${k}/tasks`;
+      const boardLabel = v.phase === 'specification' ? 'Spec board' : 'Task board';
       return `<tr class="${cur === k ? 'selected' : ''}">
         <td>
           <span class="row-title">${esc(k)} ${cur === k ? chip('primary', 'Selected') : ''}</span>
-          <span class="soft">${esc(v.about)}</span>
+          <span class="soft">${esc(v.about)} · ${esc(v.specAdapter)}</span>
         </td>
-        <td><span class="chip">${esc(v.specAdapter)}</span></td>
-        <td><span class="soft">${rv} to review · ${pr} active</span></td>
-        <td style="min-width:170px">
+        <td>${phaseChip(v.phase)}</td>
+        <td>${projectStatusChip(k)}</td>
+        <td><span class="soft">${v.phase === 'specification' ? `${specsFor(k).length} specs · ${spWait} to approve` : `${rv} to review · ${pr} active`}</span></td>
+        <td style="min-width:165px">
           <div style="display:flex;justify-content:space-between;font-size:12.5px"><strong>${usd(v.spent)}</strong><span class="soft">of ${usd(v.budget)} (${pct}%)</span></div>
           ${meter(v.spent, v.budget)}
         </td>
-        <td>${err ? chip('crit', `${err} error`, 'alert') : pct >= CONFIG.budgetWarn ? chip('warn', 'Budget', 'alert') : chip('good', 'Healthy', 'check')}</td>
         <td><div class="actions-cell">
-          <a class="btn main sm" href="#/p/${k}/overview">${ico('open', 'ico-sm')}Open</a>
-          <a class="btn sm" href="#/p/${k}/tasks">Tasks</a>
+          <a class="btn main sm" href="${boardHref}">${ico('open', 'ico-sm')}${boardLabel}</a>
+          <a class="btn sm" href="#/p/${k}/overview">Overview</a>
           <a class="btn sm" href="#/p/${k}/settings">Settings</a>
         </div></td>
       </tr>`;
@@ -1108,24 +1185,25 @@ function projectsCards(entries) {
   if (!entries.length) return `<p class="soft">No projects match this filter.</p>`;
   return `<div class="cards" style="padding:16px">${entries.map(([k, v]) => {
     const rv = tasks(k, 'review').length;
-    const pr = tasks(k, 'progress').length;
+    const spWait = waitingSpecs(k).length;
     const pct = Math.round(v.spent / Math.max(1, v.budget) * 100);
+    const boardHref = v.phase === 'specification' ? `#/p/${k}/specs` : `#/p/${k}/tasks`;
     return `<article class="pcard ${cur === k ? 'active' : ''}">
       <div class="pcard-top">
         <div><h3>${esc(k)}</h3><p class="soft">${esc(v.about)}</p></div>
-        ${cur === k ? chip('primary', 'Open') : chip('', v.specAdapter)}
+        ${phaseChip(v.phase)}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${projectStatusChip(k)}
+        ${v.phase === 'specification' ? chip('', `${spWait} specs to approve`) : (rv ? chip('primary', `${rv} to review`) : chip('good', '0 to review', 'check'))}
       </div>
       <div>
         <div style="display:flex;justify-content:space-between;font-size:12.5px"><strong>${usd(v.spent)}</strong><span class="soft">of ${usd(v.budget)} (${pct}%)</span></div>
         ${meter(v.spent, v.budget)}
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px">
-        ${rv ? chip('primary', `${rv} to review`) : chip('good', '0 to review', 'check')}
-        ${chip('', `${pr} active`)}
-      </div>
       <div class="pcard-foot">
-        <a class="btn main sm" style="flex:1" href="#/p/${k}/overview">${ico('open', 'ico-sm')}Open project</a>
-        <a class="btn sm" href="#/p/${k}/settings">Settings</a>
+        <a class="btn main sm" style="flex:1" href="${boardHref}">${ico('open', 'ico-sm')}Open ${v.phase === 'specification' ? 'Spec board' : 'Task board'}</a>
+        <a class="btn sm" href="#/p/${k}/overview">Overview</a>
       </div>
     </article>`;
   }).join('')}</div>`;
@@ -1136,11 +1214,11 @@ const V = {
     const r = reviews(), f = r[0];
     return `<section class="hero hero-bg">
       <div>
-        <h1>${r.length ? `${many(r.length, 'task')} ${r.length === 1 ? 'needs' : 'need'} your review` : 'You are all caught up'}</h1>
-        <p class="soft">${f ? `Oldest waiting ${many(f.wait, 'day')}: ${esc(f.title.toLowerCase())}.` : 'Pick what the agents should work on next across your portfolio.'}</p>
+        <h1>${r.length ? `${many(r.length, 'item')} ${r.length === 1 ? 'needs' : 'need'} your review` : 'You are all caught up'}</h1>
+        <p class="soft">${f ? `Oldest: “${esc(f.title)}”. ${waited(f.wait)}.` : 'Pick what the agents should work on next across your portfolio.'}</p>
       </div>
       <div class="acts">
-        ${f ? `<button class="main" data-task="${f.id}">${ico('review', 'ico-sm')}Review oldest</button>` : ''}
+        ${f ? `<button class="main" ${openAttr(f)}>${ico('review', 'ico-sm')}Review oldest</button>` : ''}
         <a class="btn soft-btn" href="#/start">Choose tasks to start</a>
         <a class="btn" href="#/projects">${ico('projects', 'ico-sm')}Projects</a>
       </div>
@@ -1154,11 +1232,11 @@ const V = {
           <a class="btn sm" href="#/projects">View all</a>
         </div>
       </div>
-      ${projectsTable(Object.entries(P))}
+      ${projectsTable(Object.entries(P).filter(([, v]) => v.status !== 'archived'))}
     </div>`;
   },
 
-  reviews: () => pageHead('Reviews', 'Finished work from every project, oldest first.') + `<section class="paper">${reviewList()}</section>`,
+  reviews: () => pageHead('Reviews', 'Specs and finished tasks waiting for you in every project, oldest first.') + `<section class="paper">${reviewList()}</section>`,
 
   start: () => pageHead('Choose tasks to start', 'Agents only pick up tasks you move from Proposed to To do.') +
     `<section class="paper">${tasks('', 'proposed').length ? `<ul class="list">${tasks('', 'proposed').map(t => `<li>
@@ -1170,17 +1248,20 @@ const V = {
     const entries = filteredProjects();
     return pageHead(
       'Projects',
-      'Select a project from the grid to expand its nested menu, or add a new project.',
+      'Track each project by phase (Specification or Realisation) and status (Running, Stand by, Blocked, Completed, Archived).',
       `<button class="main" data-new-project>${ico('plus', 'ico-sm')}Add project</button>`
     ) + `<section class="paper flush">
       <div class="paper-head">
         <div class="toolbar" style="width:100%">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1">
             <div class="search-box">${ico('search', 'ico-sm')}<input type="search" id="projSearch" placeholder="Search projects…" value="${esc(projSearch)}" aria-label="Search projects"></div>
-            <button class="chip filter" data-pfilter="all" aria-pressed="${projFilter === 'all'}">All (${Object.keys(P).length})</button>
-            <button class="chip filter" data-pfilter="review" aria-pressed="${projFilter === 'review'}">Needs review</button>
-            <button class="chip filter" data-pfilter="budget" aria-pressed="${projFilter === 'budget'}">Near budget</button>
-            <button class="chip filter" data-pfilter="error" aria-pressed="${projFilter === 'error'}">Alerts</button>
+            <button class="chip filter" data-pfilter="all" aria-pressed="${projFilter === 'all'}">All (${Object.values(P).filter(v => v.status !== 'archived').length})</button>
+            <button class="chip filter" data-pfilter="specification" aria-pressed="${projFilter === 'specification'}">Specification</button>
+            <button class="chip filter" data-pfilter="realisation" aria-pressed="${projFilter === 'realisation'}">Realisation</button>
+            <button class="chip filter" data-pfilter="blocked" aria-pressed="${projFilter === 'blocked'}">Blocked</button>
+            <button class="chip filter" data-pfilter="stand_by" aria-pressed="${projFilter === 'stand_by'}">Stand by</button>
+            <button class="chip filter" data-pfilter="archived" aria-pressed="${projFilter === 'archived'}">Archived</button>
+            <button class="chip filter" data-pfilter="review" aria-pressed="${projFilter === 'review'}">Needs approval</button>
           </div>
           <div class="seg" role="group" aria-label="Project layout">
             <button data-pview="grid" aria-pressed="${projView === 'grid'}" title="Data grid">${ico('tableView', 'ico-sm')}Grid</button>
@@ -1192,42 +1273,96 @@ const V = {
     </section>`;
   },
 
-  overview: p => pageHead(p, P[p].about + ' · ' + P[p].repo, `<a class="btn main" href="#/p/${p}/tasks">${ico('tasks', 'ico-sm')}Open task board</a><a class="btn" href="#/p/${p}/runs">${ico('runs', 'ico-sm')}Runs &amp; Logs</a>`) + dash(p),
+  overview: p => {
+    const v = P[p];
+    const [tIcon, tLabel] = { running: ['pause', 'Stand by'], stand_by: ['play', 'Resume'], completed: ['play', 'Reopen'], archived: ['play', 'Restore'] }[v.status];
+    const toggleBtn = `<button class="${v.status === 'running' ? '' : 'soft-btn'}" data-toggle-status="${p}">${ico(tIcon, 'ico-sm')}${tLabel}</button>`;
+    const phaseBar = `<div class="paper" style="margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+        <span class="soft">Phase:</span>${phaseChip(v.phase)}
+        <span class="soft" style="margin-left:6px">Status:</span>${projectStatusChip(p)}
+      </div>
+      <div class="acts">
+        <a class="btn sm ${v.phase === 'specification' ? 'main' : ''}" href="#/p/${p}/specs">${ico('spark', 'ico-sm')}Specification board</a>
+        <a class="btn sm ${v.phase === 'realisation' ? 'main' : ''}" href="#/p/${p}/tasks">${ico('tasks', 'ico-sm')}Realisation board</a>
+        ${toggleBtn}
+      </div>
+    </div>`;
+    return pageHead(p, v.about + ' · ' + v.repo, `<a class="btn" href="#/p/${p}/runs">${ico('runs', 'ico-sm')}Runs &amp; Logs</a>`) + phaseBar + dash(p);
+  },
 
-  tasks: p => pageHead('Tasks', `${p}: drag or open a card to move it to To do or approve it in Review.`, `<button class="main" data-new-task="${p}">${ico('plus', 'ico-sm')}New task</button>`) +
-    `<div class="scroll"><div class="board">${Object.entries(STATES).map(([s, n]) => {
-      const list = tasks(p, s);
-      return `<section class="col">
-        <div class="col-head"><span>${n}</span><span class="badge subtle">${list.length}</span></div>
-        ${list.map(t => `<button class="task-card" data-task="${t.id}">
-          <span>${esc(t.title)}</span>
-          <div class="task-card-meta">
-            ${chip('primary', t.cat)}
-            ${t.flag ? statusChip(t.flag) : ''}
-            ${t.cost ? `<span class="soft">${usd(t.cost)}</span>` : ''}
-          </div>
-        </button>`).join('') || '<p class="soft" style="padding:4px">No tasks</p>'}
-      </section>`;
-    }).join('')}</div></div>`,
+  tasks: p => {
+    const v = P[p];
+    const emptyHint = !tasks(p).length
+      ? `<div class="callout warn" style="margin-bottom:16px"><strong>Project is in Specification phase</strong><p>Approve a spec in the <a href="#/p/${p}/specs" style="text-decoration:underline;font-weight:600">Specification board</a> (Tasks → Approved) to generate tasks into Proposed.</p></div>`
+      : '';
+    return pageHead('Realisation board', `${p}: approved tasks move from Proposed → To do → In progress → Review → Done.`, `<a class="btn" href="#/p/${p}/specs">${ico('spark', 'ico-sm')}Specification board</a><button class="main" data-new-task="${p}">${ico('plus', 'ico-sm')}New task</button>`) +
+      emptyHint +
+      `<div class="scroll"><div class="board">${Object.entries(STATES).map(([s, n]) => {
+        const list = tasks(p, s);
+        return `<section class="col">
+          <div class="col-head"><span>${n}</span><span class="badge subtle">${list.length}</span></div>
+          ${list.map(t => `<button class="task-card" data-task="${t.id}">
+            <span>${esc(t.title)}</span>
+            <div class="task-card-meta">
+              ${chip('primary', t.cat)}
+              ${t.flag ? statusChip(t.flag) : ''}
+              ${t.cost ? `<span class="soft">${usd(t.cost)}</span>` : ''}
+            </div>
+          </button>`).join('') || '<p class="soft" style="padding:4px">No tasks</p>'}
+        </section>`;
+      }).join('')}</div></div>`;
+  },
 
   specs: p => {
-    const specs = [...new Set(tasks(p).map(t => t.spec))];
-    return pageHead('Specs', `${p}: every task traces back to a requirement in ${P[p].specAdapter}.`) +
-      `<section class="paper flush"><div class="scroll"><table class="grid">
-        <thead><tr><th>Requirement</th><th>Tasks</th><th>Done</th><th style="min-width:160px">Completion</th><th>Status</th></tr></thead>
-        <tbody>${specs.length ? specs.map(s => {
-          const x = tasks(p).filter(t => t.spec === s);
-          const done = x.filter(t => t.state === 'done').length;
-          const pct = Math.round((done / Math.max(1, x.length)) * 100);
-          return `<tr>
-            <td><span class="row-title">${esc(s)}</span></td>
-            <td>${x.length}</td>
-            <td>${done}</td>
-            <td><div style="display:flex;align-items:center;gap:8px"><div class="meter" style="flex:1;margin:0"><i style="width:${pct}%"></i></div><span class="soft">${pct}%</span></div></td>
-            <td>${done === x.length ? chip('good', 'Completed', 'check') : chip('info', 'In progress')}</td>
-          </tr>`;
-        }).join('') : '<tr><td colspan="5" class="soft">No requirements yet.</td></tr>'}</tbody>
-      </table></div></section>`;
+    const list = specsFor(p);
+    const specsTrace = [...new Set(tasks(p).map(t => t.spec))];
+    const viewToggle = `<div class="seg" role="group" aria-label="Specification layout">
+      <button data-sview="board" aria-pressed="${specView === 'board'}">${ico('tasks', 'ico-sm')}Board</button>
+      <button data-sview="table" aria-pressed="${specView === 'table'}">${ico('tableView', 'ico-sm')}Coverage</button>
+    </div>`;
+    const boardHtml = `<div class="scroll"><div class="board">${Object.entries(SPEC_STAGES).map(([st, meta]) => {
+      const cards = list.filter(s => s.stage === st);
+      return `<section class="col">
+        <div class="col-head">
+          <div><span>${meta.label}</span><div class="soft" style="font-size:11px;font-weight:500">${meta.sub}</div></div>
+          <span class="badge subtle">${cards.length}</span>
+        </div>
+        ${cards.map(s => {
+          return `<button class="task-card" data-spec="${s.id}">
+            <span class="soft mono" style="font-size:11px">${esc(s.code)}</span>
+            <span>${esc(s.title)}</span>
+            <div class="task-card-meta">
+              ${gateChip(s.gate)}
+              ${s.plannedTasks ? chip('', `${s.plannedTasks} tasks`) : ''}
+              ${s.questions && s.questions.length ? chip('warn', `${s.questions.length} Q`, 'alert') : ''}
+            </div>
+          </button>`;
+        }).join('') || '<p class="soft" style="padding:4px">Empty</p>'}
+      </section>`;
+    }).join('')}</div></div>`;
+
+    const tableHtml = `<section class="paper flush"><div class="scroll"><table class="grid">
+      <thead><tr><th>Requirement</th><th>Tasks</th><th>Done</th><th style="min-width:160px">Completion</th><th>Status</th></tr></thead>
+      <tbody>${specsTrace.length ? specsTrace.map(s => {
+        const x = tasks(p).filter(t => t.spec === s);
+        const done = x.filter(t => t.state === 'done').length;
+        const pct = Math.round((done / Math.max(1, x.length)) * 100);
+        return `<tr>
+          <td><span class="row-title">${esc(s)}</span></td>
+          <td>${x.length}</td>
+          <td>${done}</td>
+          <td><div style="display:flex;align-items:center;gap:8px"><div class="meter" style="flex:1;margin:0"><i style="width:${pct}%"></i></div><span class="soft">${pct}%</span></div></td>
+          <td>${done === x.length ? chip('good', 'Completed', 'check') : chip('info', 'In progress')}</td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="5" class="soft">No tasks traced to requirements yet. Approve a spec card in Tasks to generate tasks.</td></tr>'}</tbody>
+    </table></div></section>`;
+
+    return pageHead(
+      'Specification board',
+      `${p}: Brainstorming (optional) → Requirements → Design → Tasks → Approved (${P[p].specAdapter}).`,
+      `${viewToggle}<a class="btn" href="#/p/${p}/tasks">${ico('tasks', 'ico-sm')}Realisation board</a><button class="main" data-new-spec="${p}">${ico('plus', 'ico-sm')}New brainstorm / spec</button>`
+    ) + (P[p].status === 'stand_by' ? `<div class="callout warn" style="margin-bottom:16px"><strong>Project on stand by</strong><p>Agents do not draft anything until you resume it. You can still review and approve.</p><div class="acts" style="margin-top:10px"><button class="sm" data-toggle-status="${p}">${ico('play', 'ico-sm')}Resume</button></div></div>` : '') + (specView === 'board' ? boardHtml : tableHtml);
   },
 
   runs: p => {
@@ -1287,7 +1422,15 @@ const V = {
             <div class="field"><label for="psRepo">Repository</label><input type="text" id="psRepo" value="${esc(v.repo)}"></div>
             <div class="field"><label for="psBudget">Monthly budget (USD)</label><input type="number" id="psBudget" min="5" step="5" value="${v.budget}"></div>
             <div class="field"><label for="psSpec">Spec adapter</label>
-              <select id="psSpec">${['OpenSpec', 'Markdown', 'Custom'].map(s => `<option ${v.specAdapter === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+              <select id="psSpec">${['OpenSpec', 'GitHub Spec Kit', 'Kiro Markdown', 'Markdown'].map(s => `<option ${v.specAdapter === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+            </div>
+            <div class="two" style="gap:12px">
+              <div class="field"><label for="psPhase">Project phase</label>
+                <select id="psPhase">${Object.entries(PHASES).map(([k, lbl]) => `<option value="${k}" ${v.phase === k ? 'selected' : ''}>${lbl}</option>`).join('')}</select>
+              </div>
+              <div class="field"><label for="psStatus">Project status</label>
+                <select id="psStatus">${[['running', 'Running'], ['stand_by', 'Stand by'], ['completed', 'Completed'], ['archived', 'Archived']].map(([k, lbl]) => `<option value="${k}" ${v.status === k ? 'selected' : ''}>${lbl}</option>`).join('')}</select>
+              </div>
             </div>
             <div class="acts"><button type="submit" class="main">Save project settings</button></div>
           </form>
@@ -1371,8 +1514,8 @@ const V = {
 
 const PROJECT_MENU = [
   ['overview', 'Overview', 'overview'],
-  ['tasks', 'Tasks', 'tasks'],
-  ['specs', 'Specs', 'specs'],
+  ['specs', 'Specification', 'spark'],
+  ['tasks', 'Realisation', 'tasks'],
   ['runs', 'Runs & Logs', 'runs'],
   ['costs', 'Costs & Budget', 'costs'],
   ['settings', 'Settings', 'settings']
@@ -1396,13 +1539,18 @@ function draw() {
   const navLink = (href, label, icon, active, badge = '') =>
     `<a href="${href}" ${active ? 'aria-current="page"' : ''}><span class="nav-item-l">${ico(icon)}<span>${esc(label)}</span></span>${badge}</a>`;
 
-  const revCount = tasks('', 'review').length;
+  const revCount = reviews().length;
+  const specWaitCur = cur ? waitingSpecs(cur).length : 0;
+  const revCur = cur ? tasks(cur, 'review').length : 0;
   const nested = cur ? `<div class="nested-wrap" aria-label="${esc(cur)} menu">
     <div class="nested-head">
       <span style="display:flex;align-items:center;gap:7px;overflow:hidden"><i class="proj-dot"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(cur)}</span></span>
       <button type="button" data-clear-project title="Close project menu" aria-label="Close ${esc(cur)} menu">${ico('close', 'ico-sm')}</button>
     </div>
-    ${PROJECT_MENU.map(([k, n, ic]) => navLink(`#/p/${cur}/${k}`, n, ic, a === 'p' && page === k)).join('')}
+    ${PROJECT_MENU.map(([k, n, ic]) => {
+      const bdg = k === 'specs' && specWaitCur ? `<span class="badge">${specWaitCur}</span>` : k === 'tasks' && revCur ? `<span class="badge subtle">${revCur}</span>` : '';
+      return navLink(`#/p/${cur}/${k}`, n, ic, a === 'p' && page === k, bdg);
+    }).join('')}
   </div>` : '';
 
   $('sidenav').innerHTML = `
@@ -1475,23 +1623,123 @@ function showTask(id) {
   `);
 }
 
-function showNewProject() {
+function showSpec(id) {
+  const s = S.find(x => x.id === id);
+  if (!s) return;
+  const meta = SPEC_STAGES[s.stage];
+  const nextLabel = meta.next === 'approved'
+    ? 'Approve & generate tasks → Realisation'
+    : meta.next ? `Approve → ${SPEC_STAGES[meta.next].label}` : '';
+  const waiting = s.gate === 'awaiting_approval';
+  const open = s.questions.length > 0;
+  const paused = P[s.p].status !== 'running';
+  const prevBtn = waiting && meta.prev
+    ? `<button data-spec-move="${meta.prev}" data-id="${s.id}">Back to ${SPEC_STAGES[meta.prev].label}</button>` : '';
+  const skipBtn = s.stage === 'brainstorming'
+    ? `<button data-spec-move="requirements" data-id="${s.id}">Skip brainstorming</button>` : '';
+  const changeBtn = waiting ? `<button data-spec-gate="changes_requested" data-id="${s.id}">Request changes</button>` : '';
+  const nextBtn = !waiting ? '' : open
+    ? `<button class="main" data-spec-answer="${s.id}">Save answers</button>`
+    : `<button class="main" data-spec-move="${meta.next}" data-id="${s.id}">${ico('arrowRight', 'ico-sm')}${nextLabel}</button>`;
+  const draftBtn = s.gate === 'drafting' || s.gate === 'changes_requested'
+    ? `<button class="main" data-spec-gate="awaiting_approval" data-id="${s.id}" ${paused ? 'disabled title="Resume the project first"' : ''}>Simulate: draft is ready</button>` : '';
+  const realBtn = s.stage === 'approved'
+    ? `<a class="btn main" href="#/p/${s.p}/tasks" data-close>${ico('tasks', 'ico-sm')}Open Realisation board</a>` : '';
+
   openDialog(`
-    <form id="newProjForm">
+    <div class="dlg-head">
+      <div><p class="soft">${esc(s.p)} · ${esc(s.code)} · ${esc(meta.artifact)}</p><h2 id="dt">${esc(s.title)}</h2></div>
+      <button class="icon ghost" data-close aria-label="Close">${ico('x')}</button>
+    </div>
+    <div class="dlg-body">
+      <dl class="kv">
+        <dt>Stage</dt><dd>${chip('info', meta.label, 'spark')}</dd>
+        <dt>Gate status</dt><dd>${gateChip(s.gate)}</dd>
+        <dt>Spec adapter</dt><dd>${esc(P[s.p].specAdapter)}</dd>
+        <dt>Spec cost</dt><dd>${usd(s.cost)}</dd>
+      </dl>
+      <div class="field"><label>Summary</label><p style="background:var(--paper-alt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px">${esc(s.summary)}</p></div>
+${s.answers ? `<div class="field"><label>Decisions</label><p>${esc(s.answers)}</p></div>` : ''}
+      ${waiting && open ? `<div class="callout warn"><strong>Answer before you approve</strong>${s.questions.map(q => `<p>• ${esc(q)}</p>`).join('')}</div>
+      <div class="field"><label for="specAns">Your answers</label><textarea id="specAns"></textarea></div>` : ''}
+    </div>
+    <div class="dlg-foot"><button data-close>Close</button>${prevBtn}${skipBtn}${changeBtn}${draftBtn}${nextBtn}${realBtn}</div>
+  `);
+}
+
+function showNewSpec(p) {
+  openDialog(`
+    <form id="newSpecForm" data-project="${esc(p)}">
       <div class="dlg-head">
-        <div><p class="soft">Portfolio</p><h2 id="dt">Add new project</h2></div>
+        <div><p class="soft">${esc(p)} · Specification board</p><h2 id="dt">New specification unit</h2></div>
         <button type="button" class="icon ghost" data-close aria-label="Close">${ico('x')}</button>
       </div>
       <div class="dlg-body">
-        <div class="field"><label for="npSlug">Project slug</label><input type="text" id="npSlug" required placeholder="e.g. billing-portal" pattern="[a-z0-9-]+"></div>
-        <div class="field"><label for="npAbout">Description</label><input type="text" id="npAbout" required placeholder="Short summary of the project"></div>
-        <div class="field"><label for="npRepo">Repository</label><input type="text" id="npRepo" placeholder="dotland/billing-portal"></div>
-        <div class="two" style="gap:12px">
-          <div class="field"><label for="npBudget">Monthly budget (USD)</label><input type="number" id="npBudget" min="5" step="5" value="40"></div>
-          <div class="field"><label for="npSpec">Spec adapter</label><select id="npSpec"><option>OpenSpec</option><option>Markdown</option></select></div>
+        <div class="field"><label for="nsTitle">Feature or capability title</label><input type="text" id="nsTitle" required placeholder="e.g. Role-based access control"></div>
+        <div class="field"><label for="nsStage">Starting step</label>
+          <select id="nsStage">
+            <option value="brainstorming">Brainstorming (recommended for new or ambiguous ideas)</option>
+            <option value="requirements">Requirements (skip brainstorming for clear specs)</option>
+          </select>
         </div>
+        <div class="field"><label for="nsSummary">Goal &amp; initial notes</label><textarea id="nsSummary" placeholder="What problem are we solving, and what is out of scope?"></textarea></div>
       </div>
-      <div class="dlg-foot"><button type="button" data-close>Cancel</button><button type="submit" class="main">${ico('plus', 'ico-sm')}Create &amp; open</button></div>
+      <div class="dlg-foot"><button type="button" data-close>Cancel</button><button type="submit" class="main">${ico('plus', 'ico-sm')}Add to Specification board</button></div>
+    </form>
+  `);
+}
+
+let newProjMode = 'create';
+
+function showNewProject() {
+  newProjMode = 'create';
+  renderNewProjectDialog();
+}
+
+function renderNewProjectDialog() {
+  const isCreate = newProjMode === 'create';
+  openDialog(`
+    <form id="newProjForm">
+      <div class="dlg-head">
+        <div><p class="soft">Portfolio onboarding</p><h2 id="dt">Add project</h2></div>
+        <button type="button" class="icon ghost" data-close aria-label="Close">${ico('x')}</button>
+      </div>
+      <div class="dlg-body">
+        <div class="seg" style="width:100%" role="group" aria-label="Project onboarding mode">
+          <button type="button" style="flex:1" data-npmode="create" aria-pressed="${isCreate}">${ico('plus', 'ico-sm')}Create new project</button>
+          <button type="button" style="flex:1" data-npmode="import" aria-pressed="${!isCreate}">${ico('upload', 'ico-sm')}Import existing (planned)</button>
+        </div>
+        ${isCreate ? `
+          <div class="field"><label for="npSlug">Project slug</label><input type="text" id="npSlug" required placeholder="e.g. billing-portal" pattern="[a-z0-9-]+"></div>
+          <div class="field"><label for="npAbout">Description</label><input type="text" id="npAbout" required placeholder="Short summary of the project"></div>
+          <div class="field"><label for="npRepo">Repository</label><input type="text" id="npRepo" placeholder="dotland/billing-portal"></div>
+          <div class="two" style="gap:12px">
+            <div class="field"><label for="npBudget">Monthly budget (USD)</label><input type="number" id="npBudget" min="5" step="5" value="40"></div>
+            <div class="field"><label for="npSpec">Spec workflow / adapter</label><select id="npSpec"><option>OpenSpec</option><option>GitHub Spec Kit</option><option>Kiro Markdown</option></select></div>
+          </div>
+          <div class="two" style="gap:12px">
+            <div class="field"><label for="npStep">First specification step</label><select id="npStep"><option value="brainstorming">Brainstorming (recommended)</option><option value="requirements">Requirements (skip brainstorming)</option></select></div>
+            <div class="field"><label for="npStatus">Initial status</label><select id="npStatus"><option value="stand_by">Stand by (paused until ready)</option><option value="running">Running (start immediately)</option></select></div>
+          </div>
+        ` : `
+          <div class="callout warn">
+            <strong>Out of scope for v1 — required in final version</strong>
+            <p>Importing an existing project will support two entry paths without changing the core phase model:</p>
+          </div>
+          <div class="paper" style="display:grid;gap:8px;opacity:.78">
+            <span class="row-title">1. Import from existing specifications</span>
+            <p class="soft">Connect a repo containing OpenSpec, Spec Kit, Kiro, or Markdown specs → lands in Requirements, Tasks, or directly in Realisation.</p>
+          </div>
+          <div class="paper" style="display:grid;gap:8px;opacity:.78">
+            <span class="row-title">2. Import from existing source code</span>
+            <p class="soft">An agent inspects the codebase and drafts baseline specifications into Specification → Requirements for human validation.</p>
+          </div>
+        `}
+      </div>
+      <div class="dlg-foot">
+        <button type="button" data-close>Cancel</button>
+        ${isCreate ? `<button type="submit" class="main">${ico('plus', 'ico-sm')}Create in Specification phase</button>` : `<button type="button" class="soft-btn" data-npmode="create">Switch to Create new</button>`}
+      </div>
     </form>
   `);
 }
@@ -1572,7 +1820,54 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.task) showTask(+b.dataset.task);
-  else if (b.dataset.run) showRunLog(b.dataset.run);
+  else if (b.dataset.spec) showSpec(+b.dataset.spec);
+  else if (b.dataset.specMove) {
+    const s = S.find(x => x.id === +b.dataset.id);
+    if (s) {
+      const target = b.dataset.specMove;
+      const back = Object.keys(SPEC_STAGES).indexOf(target) < Object.keys(SPEC_STAGES).indexOf(s.stage);
+      s.gate = target === 'approved' ? 'approved' : back ? 'changes_requested' : 'drafting';
+      s.questions = [];
+      delete s.wait;
+      s.stage = target;
+      if (target === 'approved') {
+        const nextId = Math.max(0, ...T.map(x => x.id)) + 1;
+        T.push(
+          { id: nextId, p: s.p, cat: 'dev', title: `Implement: ${s.title}`, state: 'proposed', spec: `${s.code}: ${s.title}`, cost: 0 },
+          { id: nextId + 1, p: s.p, cat: 'docs', title: `Document: ${s.title}`, state: 'proposed', spec: `${s.code}: ${s.title}`, cost: 0 }
+        );
+        s.plannedTasks = 2;
+        if (P[s.p].phase === 'specification') P[s.p].phase = 'realisation';
+        toast(`Approved ${s.code} · generated 2 tasks in Realisation (Proposed)`);
+      } else {
+        toast(`Moved ${s.code} to ${SPEC_STAGES[target].label}`);
+      }
+      if ($('dlg').open) $('dlg').close();
+      draw();
+    }
+  } else if (b.dataset.specGate) {
+    const s = S.find(x => x.id === +b.dataset.id);
+    s.gate = b.dataset.specGate;
+    delete s.wait;
+    if (s.gate === 'awaiting_approval' && s.stage === 'tasks') s.plannedTasks = 2;
+    if (s.gate === 'awaiting_approval' && s.stage === 'brainstorming' && !s.answers) s.questions = ['What is explicitly out of scope?'];
+    $('dlg').close();
+    toast(s.gate === 'awaiting_approval' ? `${s.code} is ready for your approval` : `Changes requested on ${s.code}`);
+    draw();
+  } else if (b.dataset.specAnswer) {
+    const s = S.find(x => x.id === +b.dataset.specAnswer);
+    const answer = $('specAns').value.trim();
+    if (!answer) { toast('Write an answer first'); return; }
+    s.answers = [s.answers, answer].filter(Boolean).join(' · ');
+    s.questions = [];
+    draw();
+    showSpec(s.id);
+  } else if (b.dataset.toggleStatus) {
+    const p = b.dataset.toggleStatus;
+    P[p].status = P[p].status === 'stand_by' ? 'running' : 'stand_by'; // reopen and restore also land on stand by
+    toast(`${p} set to ${P[p].status === 'stand_by' ? 'Stand by' : 'Running'}`);
+    draw();
+  } else if (b.dataset.run) showRunLog(b.dataset.run);
   else if (b.dataset.to) {
     const t = T.find(x => x.id === +b.dataset.id);
     if (t) {
@@ -1583,6 +1878,10 @@ document.addEventListener('click', e => {
       draw();
     }
   } else if ('newProject' in b.dataset) showNewProject();
+  else if (b.dataset.npmode) {
+    newProjMode = b.dataset.npmode;
+    renderNewProjectDialog();
+  } else if (b.dataset.newSpec) showNewSpec(b.dataset.newSpec);
   else if (b.dataset.newTask) showNewTask(b.dataset.newTask);
   else if ('inviteUser' in b.dataset) showInviteUser();
   else if ('clearProject' in b.dataset) {
@@ -1591,6 +1890,9 @@ document.addEventListener('click', e => {
     draw();
   } else if (b.dataset.pview) {
     projView = b.dataset.pview;
+    draw();
+  } else if (b.dataset.sview) {
+    specView = b.dataset.sview;
     draw();
   } else if (b.dataset.pfilter) {
     projFilter = b.dataset.pfilter;
@@ -1625,21 +1927,57 @@ document.addEventListener('change', e => {
 document.addEventListener('submit', e => {
   if (e.target.id === 'newProjForm') {
     e.preventDefault();
+    if (newProjMode !== 'create') return;
     const slug = $('npSlug').value.trim().toLowerCase();
     if (!slug || P[slug]) { toast('Choose a unique project slug'); return; }
+    const startStep = $('npStep').value;
     P[slug] = {
       about: $('npAbout').value.trim(),
       repo: $('npRepo').value.trim() || `dotland/${slug}`,
       specAdapter: $('npSpec').value,
-      status: 'Active',
+      phase: 'specification',
+      status: $('npStatus').value,
       tokens: [0, 0, 0, 0, 0, 0, 0],
       spent: 0,
       budget: Math.max(5, Number($('npBudget').value) || 40)
     };
+    const nextSpecId = Math.max(0, ...S.map(x => x.id)) + 1;
+    S.push({
+      id: nextSpecId,
+      p: slug,
+      code: 'SPEC-01',
+      title: `Core MVP: ${P[slug].about}`,
+      stage: startStep,
+      gate: 'drafting',
+      cost: 0,
+      plannedTasks: 0,
+      summary: 'Initial specification unit created with the new project.',
+      questions: []
+    });
     cur = slug;
     $('dlg').close();
-    toast(`Created project ${slug}`);
-    location.hash = `#/p/${slug}/overview`;
+    toast(`Created ${slug} in Specification phase`);
+    location.hash = `#/p/${slug}/specs`;
+  } else if (e.target.id === 'newSpecForm') {
+    e.preventDefault();
+    const p = e.target.dataset.project;
+    const nextSpecId = Math.max(0, ...S.map(x => x.id)) + 1;
+    const count = specsFor(p).length + 1;
+    S.push({
+      id: nextSpecId,
+      p,
+      code: `SPEC-0${count}`,
+      title: $('nsTitle').value.trim(),
+      stage: $('nsStage').value,
+      gate: 'drafting',
+      cost: 0,
+      plannedTasks: 0,
+      summary: $('nsSummary').value.trim() || 'No notes yet.',
+      questions: []
+    });
+    $('dlg').close();
+    toast(`Added SPEC-0${count} to ${SPEC_STAGES[$('nsStage').value].label}`);
+    draw();
   } else if (e.target.id === 'newTaskForm') {
     e.preventDefault();
     const p = e.target.dataset.project;
@@ -1673,10 +2011,16 @@ document.addEventListener('submit', e => {
   } else if (e.target.id === 'projSettingsForm') {
     e.preventDefault();
     const p = e.target.dataset.project;
+    if ($('psStatus').value === 'completed' && P[p].status !== 'completed' && (tasks(p, 'progress').length || tasks(p, 'review').length)) {
+      toast('Finish the tasks in progress or in review first');
+      return;
+    }
     P[p].about = $('psAbout').value.trim();
     P[p].repo = $('psRepo').value.trim();
     P[p].budget = Math.max(5, Number($('psBudget').value) || 20);
     P[p].specAdapter = $('psSpec').value;
+    P[p].phase = $('psPhase').value;
+    P[p].status = $('psStatus').value;
     toast(`Saved settings for ${p}`);
     draw();
   } else if (e.target.id === 'configForm') {
@@ -1698,6 +2042,7 @@ $('pick').onchange = e => {
 };
 
 addEventListener('hashchange', () => {
+  if ($('dlg').open) $('dlg').close();
   draw();
   scrollTo(0, 0);
   $('view').focus();

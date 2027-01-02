@@ -6,18 +6,18 @@
 
 | Block | Shows |
 |---|---|
-| Headline | Number of tasks waiting for review, and the oldest one |
+| Headline | Number of specs and tasks waiting for review, and the oldest one |
 | Shortcuts | Review the oldest, Choose tasks to start, Open a project |
 | Key figures | Tokens over the last 7 days; money spent this month against the total budget; tasks in progress; errors |
 | Errors and alerts | Failed tasks, agents waiting for an answer, budgets at 80% or more |
-| Waiting for your review | Tasks in review, longest wait first |
+| Waiting for your review | Specs that need approval and tasks in review, longest wait first |
 | Tokens per day | Last 7 days, also available as a table |
 | Open tasks by category | Number of tasks that are not done, for each category |
-| Projects | One card per project: spending against budget, tasks to review, tasks in progress |
+| Projects | One line per project, archived ones excluded: phase, status, work waiting, spending against budget |
 
 ## Actions
 
-- A task button opens the [task details](task-details.md).
+- A task button opens the [task details](task-details.md); a spec button opens its [specification card](project-pages.md#specification-board).
 - A budget alert opens the settings of that project.
 - A project card selects the project and opens its [Overview](project-pages.md#overview).
 
