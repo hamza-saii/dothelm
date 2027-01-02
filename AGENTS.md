@@ -30,6 +30,7 @@ There is **no code yet**. Work consists of research, specification and decisions
 | `.claude/skills`, `.gemini/skills` | Symlinks to `.agents/skills/` |
 | `market-study-2026-12-31.md` | Merged market study |
 | `naming.md` | Name research |
+| `docs/brainstorming/` | Pre-spec brainstorming briefs awaiting human validation |
 | `docs/decisions/` | Decision records (ADR) |
 | `docs/development-environment.md` | How to start the Dev Container and use the AI tools |
 | `docs/ui/` | Interface descriptions and a throwaway HTML mockup |
@@ -40,7 +41,7 @@ There is **no code yet**. Work consists of research, specification and decisions
 
 1. **Language:** all repository content is written in **English**. Conversation with the user may be in French.
 2. **Principles:** apply the skills in `.agents/skills/` — especially `engineering-principles` (YAGNI, KISS, DRY, SOLID). When in doubt, choose the simplest option that solves today's need.
-3. **Facts:** the 2026 landscape moves fast. Mark unverified claims as such, cite sources, and never present an estimate as a fact.
+3. **Facts & research:** never guess from memory or extrapolate beyond what a source says. When researching or comparing external tools, verify claims directly against primary sources (official docs, repository, or API) before writing. If a claim cannot be checked (for example, no network access), flag it explicitly as `[unverified]`, cite every source, and never present an estimate or assumption as a fact.
 4. **Git:** work on a short-lived branch created from `main` and merge it through a pull request. Small commits, [Conventional Commits](https://www.conventionalcommits.org/) messages. Commit or push only when the user asks.
 5. **Outward actions:** ask before publishing, pushing, sharing, deleting or overwriting anything.
 6. **License:** Apache-2.0. Sign off commits (`git commit -s`, DCO). Never add AGPL/GPL code to the repository.
@@ -51,6 +52,7 @@ There is **no code yet**. Work consists of research, specification and decisions
 | Skill | Use when |
 |---|---|
 | `engineering-principles` | Designing, writing or reviewing anything: YAGNI, KISS, DRY, SOLID, separation of concerns |
+| `brainstorming` | Exploring a new project, ambiguous feature, or tool trade-off before writing formal specs |
 | `spec-driven-workflow` | Writing specs, breaking work into tasks, defining acceptance criteria |
 | `adapter-architecture` | Designing the kernel, an adapter interface or a plugin boundary |
 | `testing` | Writing or planning tests |

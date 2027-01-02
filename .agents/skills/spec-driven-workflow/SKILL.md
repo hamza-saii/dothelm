@@ -10,10 +10,12 @@ The spec is the source of truth. Code, tasks and reviews trace back to it.
 ## Flow and gates
 
 ```
-proposal ──(human approves)──► spec + design ──(human approves)──► tasks
-   ──(human moves to todo)──► execution ──► automated checks ──(human validates)──► done
+[brainstorming] ──(human approves)──► requirements ──(human approves)──► design
+   ──(human approves)──► tasks ──(human approves)──► [Realisation]
+   proposed ──(human moves to todo)──► execution ──► automated checks ──(human validates)──► done
 ```
 
+- `brainstorming` is optional: use it for new projects or ambiguous features (see `brainstorming` skill); skip it for small, clear changes.
 - A gate is never skipped silently. If a gate is skipped on purpose, write down who decided and why.
 - The AI proposes; the human decides at every gate.
 
