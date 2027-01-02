@@ -6,7 +6,7 @@ This brief covers two linked questions: which spec-to-development tool to use, a
 
 **In short**
 
-- Test **OpenSpec, GitHub Spec Kit and Superpowers** on the same scenario, "create a new project". All three go as far as approved tasks; only the best two go on to code.
+- Test **OpenSpec, GitHub Spec Kit and Superpowers** on the same scenario, "create a new project". All three go as far as approved tasks; only the best two go on to code. Then use the winner unmodified and extend it when needed.
 - A project has a **phase** (`specification`, `realisation`) and a **status** (`stand_by`, `running`, `blocked`, `completed`, `archived`). They are independent.
 - `blocked` is computed, never set by hand: the project is meant to run, but nothing can move without a human or a missing resource.
 - Each phase has its own board. Brainstorming is worth adding before Kiro's three steps, as an optional step.
@@ -41,7 +41,30 @@ Stars, licenses and versions were read from the GitHub API, and workflows from e
 | BMAD-METHOD | MIT (the API reports `NOASSERTION`) | Rich discovery roles | Heavy for one developer | Not tested |
 | Plain Markdown and our own skills | Ours | No dependency | We would maintain every convention ourselves | Fallback if all three fail |
 
-### 2.2 How each tool fits our board
+### 2.2 Side-by-side comparison
+
+Based on each tool's documentation and templates, read on 2027-01-02. We have not run them yet: the trial will confirm or correct this table.
+
+| | OpenSpec | GitHub Spec Kit | Superpowers |
+|---|---|---|---|
+| **Main idea** | Specs describe the current system; each change is a delta | Each feature goes through a fixed series of commands | Skills that make the agent think, plan and test before coding |
+| **Written in** | TypeScript | Python, with Shell and PowerShell scripts | Mostly Markdown skills, with Shell and JavaScript helpers |
+| **Needs** | Node.js 22.20+ | Python 3.11+ and `uv` | A plugin or extension in each agent |
+| **Works with Claude Code, Codex, Gemini CLI, OpenCode** | Yes, all four | Yes, all four | Yes, all four |
+| **Requirements format** | `SHALL` requirements with WHEN/THEN scenarios | User stories and requirements in `spec.md` | Free-form design document |
+| **Human approval** | Left to the user: no fixed gates | Review after each command; checks are optional | Required for the design, then the plan |
+| **Task format** | Numbered checkboxes, each with a way to verify it | Checkboxes with an ID, a user story and a "can run in parallel" mark | Detailed tasks: files, interfaces, test-first steps |
+| **Link from task to requirement** | Not in the template | To the user story | Not in the template; the agent checks coverage itself |
+| **Changing an approved spec** | **Built in:** ADDED, MODIFIED, REMOVED, then merged into the main specs | Revise each document; `analyze` reports mismatches but does not fix them | No dedicated mechanism found |
+| **Development discipline** | Light: follows the task list | Medium: implement, then `converge` until no gap remains | **Strong:** test first, with code review |
+| **Existing projects** (future import) | Specs grow one change at a time | Has a guide for existing projects | Reads the existing code; no import step found |
+| **Telemetry** | On by default, can be disabled | None mentioned in the pages we read | Only a logo loaded by the optional visual companion; can be disabled |
+| **Expected best at** | Keeping specs correct over time | Step-by-step control and traceability | Brainstorming and code quality |
+| **Main risk for dothelm** | Gates must be added by us | Heavier; documents can drift apart | Hardest to read from an adapter |
+
+No tool gives a task a category, which dothelm needs to choose an agent. The kernel will have to add it in every case.
+
+### 2.3 How each tool fits our board
 
 | Our step | OpenSpec | Spec Kit | Superpowers |
 |---|---|---|---|
@@ -56,7 +79,7 @@ Two consequences:
 - **The gates belong to dothelm, not to the tool.** None of the three enforces a human approval at each of our steps. For OpenSpec, use the expanded workflow (`openspec-new-change`, then `openspec-continue-change`) to produce documents step by step.
 - **The board shows neutral step names.** File names depend on the adapter.
 
-### 2.3 The trial
+### 2.4 The trial
 
 **Shared input:** this brief, once validated. **Scenario:** "create a new project" and its lifecycle (sections 3 to 5).
 
@@ -73,8 +96,8 @@ Stage 2 produces the first code in this repository. It needs your explicit go an
 - Same agent, model and starting prompt. Pin each tool's version and turn telemetry off.
 - Our own `brainstorming` and `spec-driven-workflow` skills would distort the result: the second teaches OpenSpec's format, and the first has the same name as a Superpowers skill. Remove both **on the trial branches only**.
 - Superpowers commits its design document by itself. Tell it not to: our rule is to commit only when asked.
-- Install each tool in the Dev Container, not on the host. Spec Kit also needs `uv` there.
-- The third review is easier than the first because you know the subject by then. Note the order, and treat a gap of 3 points or less as a tie.
+- Install each tool in the Dev Container, not on the host. Node.js 26.15.1 is already installed there (covers OpenSpec); Spec Kit also needs `uv` (and Python 3.11+ if absent).
+- The third review is easier than the first because you know the subject by then. Run OpenSpec first so the default hypothesis does not benefit from this effect, note the order, and treat a gap of 3 points or less as a tie.
 
 **Must pass** (otherwise the tool is out): a human can stop and correct it at every step; its output is plain files in Git; it works with Claude Code and at least one other agent we use.
 
@@ -88,10 +111,36 @@ Stage 2 produces the first code in this repository. It needs your explicit go an
 | Change handling | Change one requirement after approval: is the update small and correct? | Files changed; leftovers |
 | Parsing | Can an adapter read it without guessing? | Fields we would have to add |
 | Effort | What did it cost? | Tokens, money, correction rounds |
+| Extension | Can we add a `category` field to every task without changing the tool's code? | Files added; whether it survives a tool update |
 
 Stage 2 adds one criterion: does the code meet the acceptance criteria, and how many corrections did it need?
 
 **Result:** record it in `docs/decisions/0003-spec-workflow.md`. On a tie, choose OpenSpec, already planned as the first adapter. The result decides how we build dothelm; it also informs which adapter dothelm supports first, but the two can differ.
+
+### 2.5 After the trial: start with one tool, extend when needed
+
+Use the winner as it is, then add features only when a real need appears. All three tools allow this without changing their code:
+
+| Tool | How to extend it |
+|---|---|
+| OpenSpec | Project settings, and custom workflows (our own steps and templates) in `openspec/schemas/`, kept in Git |
+| Spec Kit | Extensions (commands, checks), presets (templates, terms) and workflows |
+| Superpowers | Our own skills next to its skills |
+
+**Where each feature goes:**
+
+1. **In dothelm:** task categories (owned and validated by the kernel, even if an adapter omits them), human approvals, budgets and the choice of agent. They keep working if we change tools.
+2. **In the tool's own customisation:** the content of documents only, such as a brainstorming brief or an optional inline `category` hint proposed in the task template.
+3. **In our skills:** good practices borrowed from the other tools, such as Spec Kit's `clarify` (surfacing ambiguities before approval) and `converge` (auditing finished code against specs), plus Superpowers' brainstorming and test-first methods. All three are MIT-licensed: if we copy text, we keep the license notice.
+
+**What to avoid:**
+
+- **Forking a tool.** These projects change quickly, and we would have to merge every update ourselves.
+- **Installing two full tools together.** Each brings its own workflow, and the agent would receive conflicting instructions.
+
+**The tool's language does not limit ours.** dothelm runs external tools as separate processes and reads the files they produce, so it can be written in any language. Only the tool's runtime must be installed.
+
+**Current hypothesis (to test, not assume):** OpenSpec plus borrowed skills. Its delta-spec model matches our rule that approved specs stay fixed and changes are new cards, and a custom schema can cover brainstorming. Spec Kit should win instead if its `clarify` and `converge` loops and richer task metadata cut human review time noticeably more during the trial.
 
 ---
 
@@ -260,7 +309,7 @@ A new feature goes through four spec approvals, then a choice of tasks, then one
 
 ## 6. Decisions for human validation
 
-Answer with "OK" or a change for each line. Q1 to Q7 keep their original numbers; Q8 to Q13 are new.
+Answer with "OK" or a change for each line. Q1 to Q7 keep their original numbers; Q8 to Q14 are new.
 
 | # | Question | Recommendation | Your decision |
 |---|---|---|---|
@@ -277,5 +326,6 @@ Answer with "OK" or a change for each line. Q1 to Q7 keep their original numbers
 | Q11 | What do we specify first? The market study (D4) recommends the task schema and its state machine | The project lifecycle, as you asked, then the task schema | *Pending* |
 | Q12 | Does the phase change by itself when the first spec is approved? | Yes: the approval is already a human decision | *Pending* |
 | Q13 | Where does a new project's repository come from? | An existing empty repository. Creating one on GitHub needs extra permissions and can come later | *Pending* |
+| Q14 | How do we add features to the chosen tool? | Use it unmodified, with a pinned version. Extend it through its own customisation and our skills; keep categories, approvals, budgets and routing in dothelm. No fork ([section 2.5](#25-after-the-trial-start-with-one-tool-extend-when-needed)) | *Pending* |
 
 **Next step:** once these are answered, prepare the three trial branches and start stage 1.
