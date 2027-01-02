@@ -45,6 +45,7 @@ Details and sources: [market-study-2026-12-31.md](market-study-2026-12-31.md).
 | [market-study-2026-12-31.md](market-study-2026-12-31.md) | Merged market study (reference) |
 | [naming.md](naming.md) | Name research |
 | [docs/decisions/](docs/decisions/) | Decision records |
+| [docs/development-environment.md](docs/development-environment.md) | How to start the Dev Container and use the AI tools |
 | [reports/](reports/) | Source research reports |
 | [AGENTS.md](AGENTS.md) | Instructions for AI agents working on this repository |
 
