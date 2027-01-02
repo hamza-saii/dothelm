@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>dothelm UI mockup</title>
+<style>
+/* Throwaway mockup: no framework, no network, no stored data. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#5c5c5c,#a8a8a8);
+--line:light-dark(#dedede,#333);--fill:light-dark(#f4f4f4,#1c1c1c);--accent:light-dark(#b8f5d0,#17452c);
+--warn:#fbb315;--crit:#dc3c3d;--good:#0aac23}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+a{color:inherit}
+h1{font-size:34px;line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:0}
+.soft{color:var(--soft);font-size:14px}
+button,select,textarea,.btn{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ink);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.main,.btn.main{background:var(--ink);color:var(--bg)}
+button:hover,.btn:hover{text-decoration:underline}
+:focus-visible{outline:3px solid light-dark(#111,#b8f5d0);outline-offset:2px}
+/* menu */
+aside{border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:20px}
+.logo{font-size:22px;font-weight:700;text-decoration:none;letter-spacing:-.02em}
+aside label{font-size:14px;color:var(--soft);display:grid;gap:6px}
+aside select{width:100%;color:var(--ink);font-size:16px}
+nav{display:grid;gap:2px}
+nav a{padding:10px 12px;border-radius:8px;text-decoration:none;display:flex;justify-content:space-between;gap:8px}
+nav a:hover{background:var(--fill)}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+nav h2{font-size:14px;margin:0;padding:0 12px 6px;overflow-wrap:anywhere}
+#pnav{border-top:1px solid var(--line);padding-top:16px}
+.note{margin-top:auto;font-size:13px;color:var(--soft)}
+/* content */
+main{padding-bottom:48px}
+.top,.sec{padding:28px clamp(16px,3vw,40px)}
+.top.hero{background:var(--accent)}
+.top>.soft{margin-top:6px;max-width:65ch}
+.hero .soft{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sec{padding-bottom:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.figs b{display:block;font-size:32px;line-height:1.15;letter-spacing:-.02em}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.list button,.list .btn{flex:none}
+.tag{font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.tag i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 system-ui;color:#111;background:var(--warn);flex:none}
+.tag.crit i{background:var(--crit);color:#fff;border-radius:4px}
+/* charts */
+.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:170px;border-bottom:1px solid var(--soft)}
+.cols div{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.cols i{width:min(24px,60%);background:var(--ink);border-radius:4px 4px 0 0}
+.cols span{font-size:13px}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);outline:1px solid var(--bg);font-size:13px;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:2}
+.cols div:first-child::after{left:0!important;transform:none!important}.cols div:last-child::after{left:auto!important;right:0;transform:none!important}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;color:var(--soft);padding-top:4px}
+.row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.row div{display:flex;align-items:center;gap:8px}
+.row i{height:18px;background:var(--ink);border-radius:0 4px 4px 0}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--ink)}
+details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--soft)}
+/* projects, board, tables */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;display:block}
+.card:hover{border-color:var(--ink)}
+.card h3{margin:0;font-size:18px}
+.scroll{overflow-x:auto}
+.board{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px}
+.board section{background:var(--fill);border-radius:12px;padding:12px}
+.board h2{font-size:15px;display:flex;justify-content:space-between}
+.task{display:block;width:100%;text-align:left;border-color:var(--line);margin-bottom:8px;padding:12px;font-size:15px;line-height:1.35}
+.task .soft{display:block;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:500}
+dialog{border:0;border-radius:16px;padding:24px;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+dialog h2{font-size:24px;line-height:1.2;margin:4px 0 14px}
+dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;margin:0 0 14px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0}
+textarea{width:100%;min-height:80px;display:block;margin-top:6px;cursor:text}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body{display:block}aside{border:0;border-bottom:1px solid var(--line);gap:12px}nav{display:flex;flex-wrap:wrap}nav h2{width:100%}.note{margin:0}
+.list li{flex-wrap:wrap}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<aside>
+  <a class="logo" href="#/home">dothelm</a>
+  <label for="pick">Project<select id="pick"></select></label>
+  <nav id="gnav" aria-label="Main"></nav>
+  <nav id="pnav" aria-label="Project" hidden></nav>
+  <p class="note">Mockup with sample data. Changes are lost on reload.</p>
+</aside>
+<main id="view" tabindex="-1" style="outline:0"></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DAYS=['25 Dec','26 Dec','27 Dec','28 Dec','29 Dec','30 Dec','31 Dec'];
+const STATES={proposed:'Proposed',todo:'To do',progress:'In progress',review:'Review',done:'Done'};
+const CATS=['dev','frontend','docs','book'];
+// tokens: thousands per day; spent and budget: USD this month
+const P={
+ 'shop-api':{about:'Orders and payments API',tokens:[820,640,910,300,1120,760,450],spent:51.4,budget:60},
+ 'mobile-app':{about:'Customer app',tokens:[540,610,380,720,690,850,500],spent:38.75,budget:50},
+ 'docs-site':{about:'Public documentation',tokens:[120,90,0,210,160,80,140],spent:6.1,budget:20},
+ 'field-guide':{about:'Illustrated book on birds',tokens:[60,0,110,90,40,70,30],spent:3.2,budget:15}};
+const AGENT={dev:'Claude Code',frontend:'Gemini CLI',docs:'OpenCode, local Qwen',book:'OpenCode, local Qwen'};
+const T=[
+ [101,'shop-api','dev','Return 409 when an order is paid twice','review','Payments: single charge',3.1,{wait:3,checks:'14 of 14 passed',size:'86 changed lines'}],
+ [102,'shop-api','dev','Expire unpaid orders after 30 minutes','progress','Orders: expiry',2.4,{flag:'failed',msg:'Tests failed twice: the clock is not mocked in the expiry test.'}],
+ [103,'shop-api','dev','Add an idempotency key to refunds','progress','Payments: refunds',1.2,{}],
+ [104,'shop-api','docs','Document the refund endpoint','todo','Payments: refunds',0,{}],
+ [105,'shop-api','dev','Limit login attempts per account','proposed','Accounts: sign-in',0,{}],
+ [106,'shop-api','dev','Validate currency codes','done','Payments: currencies',1.8,{}],
+ [201,'mobile-app','frontend','Show order status on the home screen','review','Home: order status',2.7,{wait:1,checks:'9 of 9 passed',size:'142 changed lines'}],
+ [202,'mobile-app','frontend','Keep the cart when the app restarts','progress','Cart: persistence',1.9,{flag:'input',msg:'Should a saved cart expire, and after how long?'}],
+ [203,'mobile-app','frontend','Add an empty state to the cart','todo','Cart: empty state',0,{}],
+ [204,'mobile-app','dev','Retry failed image downloads','proposed','Catalogue: images',0,{}],
+ [205,'mobile-app','frontend','Support larger text sizes','done','Accessibility: text',2.2,{}],
+ [301,'docs-site','docs','Write the self-hosting guide','review','Guides: self-hosting',.4,{wait:1,checks:'Links and spelling passed',size:'1 page, 900 words'}],
+ [302,'docs-site','frontend','Add search to the sidebar','proposed','Navigation: search',0,{}],
+ [303,'docs-site','docs','Fix broken links in the API pages','done','Quality: links',.2,{}],
+ [401,'field-guide','book','Draft the chapter on wading birds','review','Chapter 4: wading birds',.6,{wait:2,checks:'Word count and sources passed',size:'2,400 words'}],
+ [402,'field-guide','book','Outline the chapter on owls','todo','Chapter 5: owls',0,{}]
+].map(([id,p,cat,title,state,spec,cost,x])=>({id,p,cat,title,state,spec,cost,...x}));
+const sum=a=>a.reduce((x,y)=>x+y,0), usd=n=>'$'+n.toFixed(2);
+const tok=k=>k>=1000?(k/1000).toFixed(1)+'M':k+'K';
+const many=(n,one,more=one+'s')=>n+' '+(n===1?one:more);
+const tasks=(p,s)=>T.filter(t=>(!p||t.p===p)&&(!s||t.state===s));
+const flagged=(p,f)=>tasks(p,'progress').filter(t=>t.flag===f);
+const reviews=p=>tasks(p,'review').sort((a,b)=>b.wait-a.wait);
+let cur='';
+
+const tag=(kind,text)=>`<span class="tag ${kind}"><i aria-hidden="true">!</i>${text}</span>`;
+const open=(t,label)=>`<button data-task="${t.id}" aria-label="${label}: ${t.title}">${label}</button>`;
+const list=(items,none)=>items.length?`<ul class="list">${items.map(i=>`<li>${i}</li>`).join('')}</ul>`:`<p class="soft">${none}</p>`;
+const reviewList=p=>list(reviews(p).map(t=>`<div>${t.title}<p class="soft">${p?'':t.p+', '}${t.cat}, waiting ${many(t.wait,'day')}</p></div>${open(t,'Review')}`),'Nothing is waiting for your review.');
+const alerts=p=>[
+ ...flagged(p,'failed').map(t=>`<div>${tag('crit','Error')}<p>${t.title}</p><p class="soft">${t.p}: ${t.msg}</p></div>${open(t,'Open')}`),
+ ...flagged(p,'input').map(t=>`<div>${tag('','Agent needs an answer')}<p>${t.title}</p><p class="soft">${t.p}: ${t.msg}</p></div>${open(t,'Answer')}`),
+ ...Object.entries(P).filter(([k,v])=>(!p||k===p)&&v.spent/v.budget>=.8).map(([k,v])=>`<div>${tag('','Budget almost used')}<p>${k} has used ${Math.round(v.spent/v.budget*100)}% of its monthly budget</p></div><a class="btn" href="#/p/${k}/settings">Budget</a>`)];
+const daily=p=>DAYS.map((_,i)=>sum(Object.entries(P).filter(([k])=>!p||k===p).map(([,v])=>v.tokens[i])));
+const tokenChart=p=>{const d=daily(p),m=Math.max(...d);return `<h2>Tokens per day</h2><div class="cols">${d.map((v,i)=>`<div class="tip" tabindex="0" role="img" aria-label="${DAYS[i]}: ${tok(v)} tokens" data-tip="${DAYS[i]}: ${tok(v)}">${v===m?`<span>${tok(v)}</span>`:''}<i style="height:${v/m*82}%"></i></div>`).join('')}</div><div class="days">${DAYS.map(x=>`<span>${x}</span>`).join('')}</div>
+<details><summary>Show as a table</summary><table><tr><th>Day</th><th>Tokens</th></tr>${d.map((v,i)=>`<tr><td>${DAYS[i]}</td><td>${tok(v)}</td></tr>`).join('')}</table></details>`};
+const catChart=p=>{const c=CATS.map(k=>[k,tasks(p).filter(t=>t.cat===k&&t.state!=='done').length]).filter(x=>x[1]),m=Math.max(1,...c.map(x=>x[1]));return `<h2>Open tasks by category</h2>${c.map(([k,n])=>`<div class="row"><span>${k}</span><div><i style="width:${n/m*85}%"></i>${n}</div></div>`).join('')||'<p class="soft">No open tasks.</p>'}`};
+const figures=p=>{const v=p?[P[p]]:Object.values(P),s=sum(v.map(x=>x.spent)),b=sum(v.map(x=>x.budget));return `<div class="figs">
+<div><span class="soft">Tokens, last 7 days</span><b>${tok(sum(daily(p)))}</b></div>
+<div><span class="soft">Spent this month</span><b>${usd(s)}</b><span class="soft">of ${usd(b)} budget</span></div>
+<div><span class="soft">Tasks in progress</span><b>${tasks(p,'progress').length}</b><span class="soft">${tasks(p,'todo').length} more to do</span></div>
+<div><span class="soft">Errors</span><b>${flagged(p,'failed').length}</b><span class="soft">${many(flagged(p,'input').length,'agent')} waiting for an answer</span></div></div>`};
+const dash=p=>`<div class="sec">${figures(p)}</div>
+<div class="sec two"><section><h2>Errors and alerts</h2>${list(alerts(p),'No errors or alerts.')}</section><section><h2>Waiting for your review</h2>${reviewList(p)}</section></div>
+<div class="sec two"><section>${tokenChart(p)}</section><section>${catChart(p)}</section></div>`;
+const cards=()=>`<div class="cards">${Object.entries(P).map(([k,v])=>`<a class="card" href="#/p/${k}/overview"><h3>${k}</h3><p class="soft">${v.about}</p><div class="meter"><i style="width:${v.spent/v.budget*100}%"></i></div><p class="soft">${usd(v.spent)} of ${usd(v.budget)}</p><p>${tasks(k,'review').length} to review, ${tasks(k,'progress').length} in progress</p></a>`).join('')}</div>`;
+const head=(h,sub,extra='',hero='')=>`<header class="top ${hero}"><h1>${h}</h1><p class="soft">${sub}</p>${extra}</header>`;
+
+const V={
+ home(){const r=reviews(),f=r[0];return head(r.length?`${many(r.length,'task')} ${r.length===1?'needs':'need'} your review`:'You are all caught up',f?`The oldest has waited ${many(f.wait,'day')}: ${f.title.toLowerCase()}.`:'Pick what the agents should do next.',
+ `<div class="acts">${f?`<button class="main" data-task="${f.id}">Review the oldest</button>`:''}<a class="btn" href="#/start">Choose tasks to start</a><a class="btn" href="#/projects">Open a project</a></div>`,'hero')+dash()+`<div class="sec"><h2>Projects</h2>${cards()}</div>`},
+ reviews:()=>head('Reviews','Finished work from every project, oldest first.')+`<div class="sec">${reviewList()}</div>`,
+ start:()=>head('Choose tasks to start','Agents only pick up tasks you move to To do.')+`<div class="sec">${list(tasks('','proposed').map(t=>`<div>${t.title}<p class="soft">${t.p}, ${t.cat}, ${t.spec}</p></div>${open(t,'Open')}`),'No proposed tasks.')}</div>`,
+ projects:()=>head('Projects','Select a project to add its pages to the menu.')+`<div class="sec">${cards()}</div>`,
+ overview:p=>head(p,P[p].about,`<div class="acts"><a class="btn main" href="#/p/${p}/tasks">Open tasks</a></div>`)+dash(p),
+ tasks:p=>head('Tasks',`${p}: you move tasks to To do and approve them in Review.`)+`<div class="sec scroll"><div class="board">${Object.entries(STATES).map(([s,n])=>`<section><h2>${n}<span>${tasks(p,s).length}</span></h2>${tasks(p,s).map(t=>`<button class="task" data-task="${t.id}"><span>${t.title}${t.flag?'<br>'+tag(t.flag==='failed'?'crit':'',t.flag==='failed'?'Error':'Needs an answer'):''}<span class="soft">${t.cat}${t.cost?', '+usd(t.cost):''}</span></span></button>`).join('')||'<p class="soft">None</p>'}</section>`).join('')}</div></div>`,
+ specs:p=>head('Specs',`${p}: every task traces back to a requirement.`)+`<div class="sec scroll"><table><tr><th>Requirement</th><th>Tasks</th><th>Done</th></tr>${[...new Set(tasks(p).map(t=>t.spec))].map(s=>{const x=tasks(p).filter(t=>t.spec===s);return `<tr><td>${s}</td><td>${x.length}</td><td>${x.filter(t=>t.state==='done').length}</td></tr>`}).join('')}</table></div>`,
+ settings:p=>head('Project settings',p)+`<div class="sec two"><section><h2>Monthly budget</h2><p>${usd(P[p].spent)} of ${usd(P[p].budget)} used</p><div class="meter"><i style="width:${P[p].spent/P[p].budget*100}%"></i></div><p class="soft">Agents stop when the budget is reached.</p></section><section><h2>Agent for each category</h2><table><tr><th>Category</th><th>Agent</th></tr>${[...new Set(tasks(p).map(t=>t.cat))].map(c=>`<tr><td>${c}</td><td>${AGENT[c]}</td></tr>`).join('')}</table></section></div>`
+};
+const GLOBAL={home:'Home',reviews:'Reviews',projects:'Projects'}, LOCAL={overview:'Overview',tasks:'Tasks',specs:'Specs',settings:'Settings'};
+function draw(){
+ let [,a='home',b,c]=location.hash.split('/'), page=a, p='';
+ if(a==='p'&&P[b]){cur=p=b;page=LOCAL[c]?c:'overview'}
+ else if(!['home','reviews','start','projects'].includes(a))page='home';
+ $('view').innerHTML=V[page](p);
+ $('pick').value=cur;
+ const link=(h,n,k,x='')=>`<a href="${h}" ${k===page?'aria-current="page"':''}>${n}<span>${x}</span></a>`;
+ $('gnav').innerHTML=Object.entries(GLOBAL).map(([k,n])=>link('#/'+k,n,k,k==='reviews'?tasks('','review').length||'':'')).join('');
+ $('pnav').hidden=!cur;
+ $('pnav').innerHTML=cur?`<h2>${cur}</h2>`+Object.entries(LOCAL).map(([k,n])=>link(`#/p/${cur}/${k}`,n,k)).join(''):'';
+}
+function show(id){
+ const t=T.find(t=>t.id===id), act=(s,n,m='')=>`<button class="${m}" data-to="${s}" data-id="${id}">${n}</button>`;
+ const b={proposed:act('todo','Move to To do','main'),todo:act('proposed','Move back to Proposed'),done:'',
+  review:act('done','Approve','main')+act('progress','Request changes'),
+  progress:t.flag?act('progress',t.flag==='failed'?'Retry':'Send answer','main'):''}[t.state];
+ $('dlg').innerHTML=`<p class="soft">${t.p}, task ${t.id}</p><h2 id="dt">${t.title}</h2>
+ <dl><dt>State</dt><dd>${STATES[t.state]}</dd><dt>Requirement</dt><dd>${t.spec}</dd><dt>Category</dt><dd>${t.cat}</dd><dt>Agent</dt><dd>${AGENT[t.cat]}</dd><dt>Cost</dt><dd>${usd(t.cost)}</dd>${t.state==='review'&&t.checks?`<dt>Checks</dt><dd>${t.checks}</dd><dt>Size</dt><dd>${t.size}</dd>`:''}</dl>
+ ${t.flag?`<p>${tag(t.flag==='failed'?'crit':'',t.flag==='failed'?'Error':'Agent needs an answer')}</p><p>${t.msg}</p>`:''}${t.flag==='input'?'<label for="ans" class="soft">Your answer</label><textarea id="ans"></textarea>':''}
+ <div class="acts">${b}<button data-close>Close</button></div>`;
+ if(!$('dlg').open)$('dlg').showModal();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.task)show(+b.dataset.task);
+ else if(b.dataset.to){const t=T.find(t=>t.id===+b.dataset.id);t.state=b.dataset.to;delete t.flag;$('dlg').close();draw()}
+ else if('close' in b.dataset)$('dlg').close();
+});
+$('pick').innerHTML='<option value="">All projects</option>'+Object.keys(P).map(k=>`<option>${k}</option>`).join('');
+$('pick').onchange=e=>{cur=e.target.value;const h=cur?`#/p/${cur}/overview`:'#/home';if(location.hash===h)draw();else location.hash=h};
+addEventListener('hashchange',()=>{draw();scrollTo(0,0);$('view').focus()});
+draw();
+}
+</script>
+</body>
+</html>

@@ -32,6 +32,7 @@ There is **no code yet**. Work consists of research, specification and decisions
 | `naming.md` | Name research |
 | `docs/decisions/` | Decision records (ADR) |
 | `docs/development-environment.md` | How to start the Dev Container and use the AI tools |
+| `docs/ui/` | Interface descriptions and a throwaway HTML mockup |
 | `.devcontainer/` | Development environment (Dev Container); add tools here, pinned, one at a time |
 | `reports/` | Source research reports (do not edit; add new files instead) |
 
