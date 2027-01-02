@@ -2,209 +2,1708 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>dothelm UI mockup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dothelm — UI mockup</title>
 <style>
-/* Throwaway mockup: no framework, no network, no stored data. */
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#5c5c5c,#a8a8a8);
---line:light-dark(#dedede,#333);--fill:light-dark(#f4f4f4,#1c1c1c);--accent:light-dark(#b8f5d0,#17452c);
---warn:#fbb315;--crit:#dc3c3d;--good:#0aac23}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
-a{color:inherit}
-h1{font-size:34px;line-height:1.1;margin:0;letter-spacing:-.02em}
-h2{font-size:19px;margin:0 0 12px}
-p{margin:0}
-.soft{color:var(--soft);font-size:14px}
-button,select,textarea,.btn{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ink);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-button.main,.btn.main{background:var(--ink);color:var(--bg)}
-button:hover,.btn:hover{text-decoration:underline}
-:focus-visible{outline:3px solid light-dark(#111,#b8f5d0);outline-offset:2px}
-/* menu */
-aside{border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:20px}
-.logo{font-size:22px;font-weight:700;text-decoration:none;letter-spacing:-.02em}
-aside label{font-size:14px;color:var(--soft);display:grid;gap:6px}
-aside select{width:100%;color:var(--ink);font-size:16px}
-nav{display:grid;gap:2px}
-nav a{padding:10px 12px;border-radius:8px;text-decoration:none;display:flex;justify-content:space-between;gap:8px}
-nav a:hover{background:var(--fill)}
-nav a[aria-current]{background:var(--ink);color:var(--bg)}
-nav h2{font-size:14px;margin:0;padding:0 12px 6px;overflow-wrap:anywhere}
-#pnav{border-top:1px solid var(--line);padding-top:16px}
-.note{margin-top:auto;font-size:13px;color:var(--soft)}
-/* content */
-main{padding-bottom:48px}
-.top,.sec{padding:28px clamp(16px,3vw,40px)}
-.top.hero{background:var(--accent)}
-.top>.soft{margin-top:6px;max-width:65ch}
-.hero .soft{color:var(--ink)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.sec{padding-bottom:0}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.figs b{display:block;font-size:32px;line-height:1.15;letter-spacing:-.02em}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list li{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.list button,.list .btn{flex:none}
-.tag{font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
-.tag i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 system-ui;color:#111;background:var(--warn);flex:none}
-.tag.crit i{background:var(--crit);color:#fff;border-radius:4px}
-/* charts */
-.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:170px;border-bottom:1px solid var(--soft)}
-.cols div{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.cols i{width:min(24px,60%);background:var(--ink);border-radius:4px 4px 0 0}
-.cols span{font-size:13px}
-.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);outline:1px solid var(--bg);font-size:13px;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:2}
-.cols div:first-child::after{left:0!important;transform:none!important}.cols div:last-child::after{left:auto!important;right:0;transform:none!important}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;color:var(--soft);padding-top:4px}
-.row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;font-size:15px}
-.row div{display:flex;align-items:center;gap:8px}
-.row i{height:18px;background:var(--ink);border-radius:0 4px 4px 0}
-.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}
-.meter i{display:block;height:100%;background:var(--ink)}
-details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--soft)}
-/* projects, board, tables */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;display:block}
-.card:hover{border-color:var(--ink)}
-.card h3{margin:0;font-size:18px}
-.scroll{overflow-x:auto}
-.board{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px}
-.board section{background:var(--fill);border-radius:12px;padding:12px}
-.board h2{font-size:15px;display:flex;justify-content:space-between}
-.task{display:block;width:100%;text-align:left;border-color:var(--line);margin-bottom:8px;padding:12px;font-size:15px;line-height:1.35}
-.task .soft{display:block;margin-top:6px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--soft);font-weight:500}
-dialog{border:0;border-radius:16px;padding:24px;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
-dialog::backdrop{background:#0008}
-dialog h2{font-size:24px;line-height:1.2;margin:4px 0 14px}
-dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;margin:0 0 14px;font-size:15px}
-dt{color:var(--soft)}dd{margin:0}
-textarea{width:100%;min-height:80px;display:block;margin-top:6px;cursor:text}
-@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){body{display:block}aside{border:0;border-bottom:1px solid var(--line);gap:12px}nav{display:flex;flex-wrap:wrap}nav h2{width:100%}.note{margin:0}
-.list li{flex-wrap:wrap}h1{font-size:28px}}
+/*
+  Throwaway UI mockup for dothelm (no framework, no network, no stored data).
+  Visual direction: Material UI (MUI) aesthetic with Dotland pink/magenta palette
+  sampled from /home/hamza/Documents/Dotland/Logos/logo.png:
+    - brush magenta: #b10dc9
+    - tagline pink:  #e26bbd
+    - tagline orchid:#b969d5
+    - tagline violet:#9067ee
+*/
+:root {
+  color-scheme: light dark;
+  --brand-pink: #e26bbd;
+  --brand-magenta: #b10dc9;
+  --brand-orchid: #b969d5;
+  --brand-violet: #9067ee;
+  --brand-grad: linear-gradient(135deg, #e26bbd 0%, #b10dc9 52%, #9067ee 100%);
+  --brand-grad-h: linear-gradient(90deg, #e26bbd 0%, #b10dc9 52%, #9067ee 100%);
+
+  /* Light defaults */
+  --bg: #faf6fb;
+  --paper: #ffffff;
+  --paper-alt: #f4ecf7;
+  --line: #e6d9eb;
+  --line-strong: #cfb8d8;
+  --ink: #1e1623;
+  --soft: #66586e;
+  --primary: #b10dc9;
+  --primary-hover: #9109a5;
+  --primary-soft: #f7e4fa;
+  --primary-ink: #7d088f;
+  --on-primary: #ffffff;
+
+  --good: #15803d;
+  --good-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --crit: #b91c1c;
+  --crit-soft: #fee2e2;
+  --info: #6d28d9;
+  --info-soft: #ede9fe;
+
+  --shadow-1: 0 1px 2px rgba(30, 22, 35, .06), 0 1px 3px rgba(30, 22, 35, .08);
+  --shadow-2: 0 4px 12px rgba(177, 13, 201, .08), 0 2px 6px rgba(30, 22, 35, .06);
+  --shadow-dlg: 0 20px 50px rgba(30, 22, 35, .28);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --drawer-w: 272px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #120d16;
+    --paper: #1b1421;
+    --paper-alt: #261c2e;
+    --line: #34273e;
+    --line-strong: #4d395c;
+    --ink: #f4edf7;
+    --soft: #b6a5bf;
+    --primary: #d96be8;
+    --primary-hover: #e58af1;
+    --primary-soft: #36193d;
+    --primary-ink: #f0b2f7;
+    --on-primary: #1a0b1f;
+    --good: #4ade80;
+    --good-soft: #102a1a;
+    --warn: #fbbf24;
+    --warn-soft: #332307;
+    --crit: #f87171;
+    --crit-soft: #381414;
+    --info: #a78bfa;
+    --info-soft: #251a3d;
+    --shadow-1: 0 1px 3px rgba(0, 0, 0, .4);
+    --shadow-2: 0 6px 18px rgba(0, 0, 0, .45);
+    --shadow-dlg: 0 24px 64px rgba(0, 0, 0, .65);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #120d16;
+  --paper: #1b1421;
+  --paper-alt: #261c2e;
+  --line: #34273e;
+  --line-strong: #4d395c;
+  --ink: #f4edf7;
+  --soft: #b6a5bf;
+  --primary: #d96be8;
+  --primary-hover: #e58af1;
+  --primary-soft: #36193d;
+  --primary-ink: #f0b2f7;
+  --on-primary: #1a0b1f;
+  --good: #4ade80;
+  --good-soft: #102a1a;
+  --warn: #fbbf24;
+  --warn-soft: #332307;
+  --crit: #f87171;
+  --crit-soft: #381414;
+  --info: #a78bfa;
+  --info-soft: #251a3d;
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, .4);
+  --shadow-2: 0 6px 18px rgba(0, 0, 0, .45);
+  --shadow-dlg: 0 24px 64px rgba(0, 0, 0, .65);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 Roboto, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: grid;
+  grid-template-columns: var(--drawer-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+a { color: inherit; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -.015em; }
+h2 { font-size: 16px; line-height: 1.3; margin: 0 0 12px; font-weight: 600; }
+h3 { font-size: 15px; line-height: 1.3; margin: 0; font-weight: 600; }
+p { margin: 0; }
+.soft { color: var(--soft); font-size: 13px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+
+/* Icons */
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ico-sm { width: 15px; height: 15px; }
+
+/* Buttons (MUI style) */
+.btn, button {
+  font: inherit;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  padding: 6px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background .15s, border-color .15s, box-shadow .15s, transform .05s;
+}
+.btn:hover, button:hover { background: var(--paper-alt); border-color: var(--primary); }
+.btn:active, button:active { transform: translateY(1px); }
+.btn.main, button.main {
+  background: var(--brand-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(177, 13, 201, .28);
+}
+.btn.main:hover, button.main:hover { filter: brightness(1.06); box-shadow: 0 4px 12px rgba(177, 13, 201, .36); }
+.btn.soft-btn, button.soft-btn {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary-ink);
+}
+.btn.soft-btn:hover, button.soft-btn:hover { background: color-mix(in srgb, var(--primary-soft) 80%, var(--primary)); }
+.btn.ghost, button.ghost { background: transparent; border-color: transparent; color: var(--soft); }
+.btn.ghost:hover, button.ghost:hover { background: var(--paper-alt); color: var(--ink); }
+.btn.sm, button.sm { min-height: 30px; padding: 4px 10px; font-size: 12.5px; }
+.btn.icon, button.icon { width: 36px; min-height: 36px; padding: 0; border-radius: 50%; }
+.btn.danger, button.danger { color: var(--crit); border-color: color-mix(in srgb, var(--crit) 35%, transparent); }
+.btn.danger:hover, button.danger:hover { background: var(--crit-soft); }
+:focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }
+
+/* Inputs (MUI Outlined) */
+input[type="text"], input[type="email"], input[type="number"], input[type="search"], select, textarea {
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  min-height: 38px;
+  padding: 6px 11px;
+  width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+textarea { min-height: 82px; resize: vertical; }
+.field { display: grid; gap: 5px; }
+.field label { font-size: 12.5px; font-weight: 500; color: var(--soft); }
+
+/* Switch (MUI Switch) */
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.switch-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: none;
+}
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.switch span {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: background .2s;
+}
+.switch span::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  transition: transform .2s;
+}
+.switch input:checked + span { background: var(--primary); }
+.switch input:checked + span::before { transform: translateX(18px); }
+.switch input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Drawer / Sidebar */
+aside {
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 30;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 10px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--brand-grad);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(177, 13, 201, .32);
+  flex: none;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-text strong { font-size: 18px; font-weight: 800; letter-spacing: -.025em; }
+.brand-text span {
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--brand-grad-h);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.nav-section { display: grid; gap: 2px; }
+.nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--soft);
+  padding: 8px 12px 4px;
+}
+nav a, .nav-btn {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 13.5px;
+  transition: background .15s, color .15s;
+}
+.nav-item-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nav-item-l span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+nav a:hover { background: var(--paper-alt); }
+nav a[aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-weight: 600;
+}
+.badge {
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-grad);
+  color: #fff;
+}
+.badge.subtle { background: var(--paper-alt); color: var(--soft); }
+
+/* Nested project menu under Projects */
+.nested-wrap {
+  margin: 2px 0 6px 20px;
+  padding-left: 10px;
+  border-left: 2px solid color-mix(in srgb, var(--primary) 35%, var(--line));
+  display: grid;
+  gap: 2px;
+}
+.nested-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-ink);
+}
+.nested-head .proj-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-grad);
+  flex: none;
+}
+.nested-head button {
+  min-height: 24px;
+  width: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--soft);
+  border-radius: 6px;
+}
+.nested-head button:hover { background: var(--paper-alt); color: var(--ink); }
+.nested-wrap a { padding: 7px 10px; font-size: 13px; }
+
+.drawer-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+.note { font-size: 11.5px; color: var(--soft); padding: 0 8px; line-height: 1.4; }
+
+/* Shell right side (AppBar + main) */
+.shell { display: flex; flex-direction: column; min-height: 100vh; }
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 60px;
+  padding: 0 clamp(16px, 2.5vw, 28px);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.appbar-l, .appbar-r { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--primary-ink); text-decoration: underline; }
+.crumbs strong { color: var(--ink); font-weight: 600; }
+.quick-pick { width: 170px; min-height: 34px; font-size: 13px; }
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-grad);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  text-decoration: none;
+}
+.menu-toggle { display: none; }
+
+/* Main Content */
+main { padding: 24px clamp(16px, 2.5vw, 32px) 48px; max-width: 1400px; width: 100%; margin: 0 auto; }
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.page-head .soft { margin-top: 4px; max-width: 68ch; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Hero banner */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-2);
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--brand-grad-h);
+}
+.hero-bg {
+  background:
+    radial-gradient(600px 180px at 95% 0%, color-mix(in srgb, var(--brand-pink) 16%, transparent), transparent 70%),
+    radial-gradient(500px 180px at 5% 100%, color-mix(in srgb, var(--brand-violet) 12%, transparent), transparent 70%),
+    var(--paper);
+}
+.hero h1 { font-size: 26px; }
+.hero .soft { margin-top: 5px; font-size: 14px; }
+
+/* Paper cards & grids */
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-1);
+}
+.paper.flush { padding: 0; overflow: hidden; }
+.paper-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sec { margin-top: 20px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.kpi {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.kpi b { display: block; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; margin: 4px 0 2px; }
+.kpi-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.kpi-ico.warn { background: var(--warn-soft); color: var(--warn); }
+.kpi-ico.crit { background: var(--crit-soft); color: var(--crit); }
+.kpi-ico.good { background: var(--good-soft); color: var(--good); }
+
+/* Chips & tags (always icon + text) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  background: var(--paper-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.chip.primary { background: var(--primary-soft); color: var(--primary-ink); border-color: transparent; }
+.chip.good { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.chip.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.chip.crit { background: var(--crit-soft); color: var(--crit); border-color: transparent; }
+.chip.info { background: var(--info-soft); color: var(--info); border-color: transparent; }
+.chip.filter { cursor: pointer; min-height: 30px; padding: 4px 12px; font-weight: 500; }
+.chip.filter[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary-ink); border-color: var(--primary); font-weight: 600; }
+
+/* Lists */
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.list li:first-child { border-top: 0; padding-top: 4px; }
+.list li:last-child { padding-bottom: 2px; }
+.list .item-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; }
+
+/* Charts */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  height: 168px;
+  border-bottom: 1px solid var(--line-strong);
+  gap: 8px;
+  padding-top: 12px;
+}
+.cols div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+.cols i {
+  width: min(30px, 72%);
+  background: var(--brand-grad);
+  border-radius: 6px 6px 0 0;
+  transition: filter .15s;
+}
+.cols div:hover i { filter: brightness(1.1); }
+.cols span { font-size: 11.5px; color: var(--soft); margin-bottom: 3px; font-weight: 600; }
+.tip:hover::after, .tip:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 4;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  font-size: 12px;
+  color: var(--soft);
+  padding-top: 6px;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 28px;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 13.5px;
+}
+.bar-track { height: 10px; border-radius: 999px; background: var(--paper-alt); overflow: hidden; }
+.bar-track i { display: block; height: 100%; border-radius: 999px; background: var(--brand-grad-h); }
+
+/* Progress meter */
+.meter { height: 8px; border-radius: 999px; background: var(--paper-alt); overflow: hidden; margin: 6px 0; position: relative; }
+.meter i { display: block; height: 100%; border-radius: 999px; background: var(--brand-grad-h); }
+.meter.warn i { background: var(--warn); }
+.meter.crit i { background: var(--crit); }
+
+/* DataGrid / Tables (MUI DataGrid feel) */
+.scroll { overflow-x: auto; }
+table.grid {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+}
+table.grid th, table.grid td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.grid th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--soft);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--paper-alt) 55%, var(--paper));
+  white-space: nowrap;
+}
+table.grid tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 42%, transparent); }
+table.grid tbody tr.selected { background: var(--primary-soft); }
+table.grid tr:last-child td { border-bottom: 0; }
+.row-title { font-weight: 600; display: block; }
+.cell-user { display: flex; align-items: center; gap: 10px; }
+.cell-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.actions-cell { display: flex; gap: 6px; justify-content: flex-end; white-space: nowrap; }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.search-box { position: relative; min-width: 220px; max-width: 320px; flex: 1; }
+.search-box svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--soft); pointer-events: none; }
+.search-box input { padding-left: 34px; }
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper);
+}
+.seg button { border: 0; border-radius: 0; min-height: 34px; padding: 4px 10px; }
+.seg button[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary-ink); font-weight: 600; }
+
+/* Project cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.pcard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color .15s, box-shadow .15s, transform .12s;
+}
+.pcard:hover { border-color: var(--primary); box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.pcard.active { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent); }
+.pcard-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.pcard-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
+
+/* Kanban Board */
+.board { display: grid; grid-template-columns: repeat(5, minmax(205px, 1fr)); gap: 12px; align-items: start; }
+.col {
+  background: color-mix(in srgb, var(--paper-alt) 72%, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+.col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 6px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.task-card {
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: grid;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  box-shadow: var(--shadow-1);
+  justify-content: stretch;
+  font-weight: 500;
+}
+.task-card:hover { border-color: var(--primary); background: var(--paper); }
+.task-card-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+/* Dialogs */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0;
+  width: min(560px, calc(100vw - 24px));
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-dlg);
+}
+dialog::backdrop { background: rgba(18, 13, 22, .52); backdrop-filter: blur(2px); }
+.dlg-head { padding: 18px 22px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.dlg-head h2 { margin: 2px 0 0; font-size: 19px; }
+.dlg-body { padding: 16px 22px; display: grid; gap: 14px; }
+.dlg-foot { padding: 12px 22px 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+dl.kv { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 12px; margin: 0; font-size: 13.5px; }
+dl.kv dt { color: var(--soft); }
+dl.kv dd { margin: 0; font-weight: 500; }
+.callout {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  display: grid;
+  gap: 4px;
+}
+.callout.warn { background: var(--warn-soft); color: var(--warn); }
+.callout.crit { background: var(--crit-soft); color: var(--crit); }
+.callout p { color: var(--ink); }
+
+/* Snackbar */
+#toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-dlg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+
+details { margin-top: 10px; font-size: 13px; }
+summary { cursor: pointer; color: var(--primary-ink); font-weight: 500; }
+
+.scrim { display: none; }
+
+@media (max-width: 1100px) {
+  .two, .three { grid-template-columns: minmax(0, 1fr); }
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  body { display: block; }
+  aside {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(var(--drawer-w), 86vw);
+    transform: translateX(-105%);
+    transition: transform .2s ease;
+    box-shadow: var(--shadow-dlg);
+  }
+  body.drawer-open aside { transform: translateX(0); }
+  body.drawer-open .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 13, 22, .45);
+    z-index: 25;
+  }
+  .menu-toggle { display: inline-flex; }
+  .quick-pick { display: none; }
+  .figs { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
-<aside>
-  <a class="logo" href="#/home">dothelm</a>
-  <label for="pick">Project<select id="pick"></select></label>
-  <nav id="gnav" aria-label="Main"></nav>
-  <nav id="pnav" aria-label="Project" hidden></nav>
-  <p class="note">Mockup with sample data. Changes are lost on reload.</p>
+<div class="scrim" id="scrim"></div>
+<aside aria-label="Sidebar navigation">
+  <a class="brand" href="#/home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/></svg>
+    </span>
+    <span class="brand-text">
+      <strong>dothelm</strong>
+      <span>by dotland</span>
+    </span>
+  </a>
+  <nav id="sidenav" aria-label="Main"></nav>
+  <div class="drawer-foot">
+    <p class="note">Interactive mockup with sample data. Changes reset on reload.</p>
+  </div>
 </aside>
-<main id="view" tabindex="-1" style="outline:0"></main>
+
+<div class="shell">
+  <header class="appbar">
+    <div class="appbar-l">
+      <button class="icon ghost menu-toggle" id="menuBtn" aria-label="Toggle menu">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="crumbs" id="crumbs"></div>
+    </div>
+    <div class="appbar-r">
+      <select id="pick" class="quick-pick" aria-label="Switch project"></select>
+      <button class="icon ghost" id="themeBtn" aria-label="Toggle light or dark theme" title="Toggle theme"></button>
+      <a class="avatar" href="#/users" title="Hamza · Admin">HS</a>
+    </div>
+  </header>
+  <main id="view" tabindex="-1" style="outline:0"></main>
+</div>
+
 <dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
 {
-const $=id=>document.getElementById(id);
-const DAYS=['25 Dec','26 Dec','27 Dec','28 Dec','29 Dec','30 Dec','31 Dec'];
-const STATES={proposed:'Proposed',todo:'To do',progress:'In progress',review:'Review',done:'Done'};
-const CATS=['dev','frontend','docs','book'];
-// tokens: thousands per day; spent and budget: USD this month
-const P={
- 'shop-api':{about:'Orders and payments API',tokens:[820,640,910,300,1120,760,450],spent:51.4,budget:60},
- 'mobile-app':{about:'Customer app',tokens:[540,610,380,720,690,850,500],spent:38.75,budget:50},
- 'docs-site':{about:'Public documentation',tokens:[120,90,0,210,160,80,140],spent:6.1,budget:20},
- 'field-guide':{about:'Illustrated book on birds',tokens:[60,0,110,90,40,70,30],spent:3.2,budget:15}};
-const AGENT={dev:'Claude Code',frontend:'Gemini CLI',docs:'OpenCode, local Qwen',book:'OpenCode, local Qwen'};
-const T=[
- [101,'shop-api','dev','Return 409 when an order is paid twice','review','Payments: single charge',3.1,{wait:3,checks:'14 of 14 passed',size:'86 changed lines'}],
- [102,'shop-api','dev','Expire unpaid orders after 30 minutes','progress','Orders: expiry',2.4,{flag:'failed',msg:'Tests failed twice: the clock is not mocked in the expiry test.'}],
- [103,'shop-api','dev','Add an idempotency key to refunds','progress','Payments: refunds',1.2,{}],
- [104,'shop-api','docs','Document the refund endpoint','todo','Payments: refunds',0,{}],
- [105,'shop-api','dev','Limit login attempts per account','proposed','Accounts: sign-in',0,{}],
- [106,'shop-api','dev','Validate currency codes','done','Payments: currencies',1.8,{}],
- [201,'mobile-app','frontend','Show order status on the home screen','review','Home: order status',2.7,{wait:1,checks:'9 of 9 passed',size:'142 changed lines'}],
- [202,'mobile-app','frontend','Keep the cart when the app restarts','progress','Cart: persistence',1.9,{flag:'input',msg:'Should a saved cart expire, and after how long?'}],
- [203,'mobile-app','frontend','Add an empty state to the cart','todo','Cart: empty state',0,{}],
- [204,'mobile-app','dev','Retry failed image downloads','proposed','Catalogue: images',0,{}],
- [205,'mobile-app','frontend','Support larger text sizes','done','Accessibility: text',2.2,{}],
- [301,'docs-site','docs','Write the self-hosting guide','review','Guides: self-hosting',.4,{wait:1,checks:'Links and spelling passed',size:'1 page, 900 words'}],
- [302,'docs-site','frontend','Add search to the sidebar','proposed','Navigation: search',0,{}],
- [303,'docs-site','docs','Fix broken links in the API pages','done','Quality: links',.2,{}],
- [401,'field-guide','book','Draft the chapter on wading birds','review','Chapter 4: wading birds',.6,{wait:2,checks:'Word count and sources passed',size:'2,400 words'}],
- [402,'field-guide','book','Outline the chapter on owls','todo','Chapter 5: owls',0,{}]
-].map(([id,p,cat,title,state,spec,cost,x])=>({id,p,cat,title,state,spec,cost,...x}));
-const sum=a=>a.reduce((x,y)=>x+y,0), usd=n=>'$'+n.toFixed(2);
-const tok=k=>k>=1000?(k/1000).toFixed(1)+'M':k+'K';
-const many=(n,one,more=one+'s')=>n+' '+(n===1?one:more);
-const tasks=(p,s)=>T.filter(t=>(!p||t.p===p)&&(!s||t.state===s));
-const flagged=(p,f)=>tasks(p,'progress').filter(t=>t.flag===f);
-const reviews=p=>tasks(p,'review').sort((a,b)=>b.wait-a.wait);
-let cur='';
+const $ = id => document.getElementById(id);
 
-const tag=(kind,text)=>`<span class="tag ${kind}"><i aria-hidden="true">!</i>${text}</span>`;
-const open=(t,label)=>`<button data-task="${t.id}" aria-label="${label}: ${t.title}">${label}</button>`;
-const list=(items,none)=>items.length?`<ul class="list">${items.map(i=>`<li>${i}</li>`).join('')}</ul>`:`<p class="soft">${none}</p>`;
-const reviewList=p=>list(reviews(p).map(t=>`<div>${t.title}<p class="soft">${p?'':t.p+', '}${t.cat}, waiting ${many(t.wait,'day')}</p></div>${open(t,'Review')}`),'Nothing is waiting for your review.');
-const alerts=p=>[
- ...flagged(p,'failed').map(t=>`<div>${tag('crit','Error')}<p>${t.title}</p><p class="soft">${t.p}: ${t.msg}</p></div>${open(t,'Open')}`),
- ...flagged(p,'input').map(t=>`<div>${tag('','Agent needs an answer')}<p>${t.title}</p><p class="soft">${t.p}: ${t.msg}</p></div>${open(t,'Answer')}`),
- ...Object.entries(P).filter(([k,v])=>(!p||k===p)&&v.spent/v.budget>=.8).map(([k,v])=>`<div>${tag('','Budget almost used')}<p>${k} has used ${Math.round(v.spent/v.budget*100)}% of its monthly budget</p></div><a class="btn" href="#/p/${k}/settings">Budget</a>`)];
-const daily=p=>DAYS.map((_,i)=>sum(Object.entries(P).filter(([k])=>!p||k===p).map(([,v])=>v.tokens[i])));
-const tokenChart=p=>{const d=daily(p),m=Math.max(...d);return `<h2>Tokens per day</h2><div class="cols">${d.map((v,i)=>`<div class="tip" tabindex="0" role="img" aria-label="${DAYS[i]}: ${tok(v)} tokens" data-tip="${DAYS[i]}: ${tok(v)}">${v===m?`<span>${tok(v)}</span>`:''}<i style="height:${v/m*82}%"></i></div>`).join('')}</div><div class="days">${DAYS.map(x=>`<span>${x}</span>`).join('')}</div>
-<details><summary>Show as a table</summary><table><tr><th>Day</th><th>Tokens</th></tr>${d.map((v,i)=>`<tr><td>${DAYS[i]}</td><td>${tok(v)}</td></tr>`).join('')}</table></details>`};
-const catChart=p=>{const c=CATS.map(k=>[k,tasks(p).filter(t=>t.cat===k&&t.state!=='done').length]).filter(x=>x[1]),m=Math.max(1,...c.map(x=>x[1]));return `<h2>Open tasks by category</h2>${c.map(([k,n])=>`<div class="row"><span>${k}</span><div><i style="width:${n/m*85}%"></i>${n}</div></div>`).join('')||'<p class="soft">No open tasks.</p>'}`};
-const figures=p=>{const v=p?[P[p]]:Object.values(P),s=sum(v.map(x=>x.spent)),b=sum(v.map(x=>x.budget));return `<div class="figs">
-<div><span class="soft">Tokens, last 7 days</span><b>${tok(sum(daily(p)))}</b></div>
-<div><span class="soft">Spent this month</span><b>${usd(s)}</b><span class="soft">of ${usd(b)} budget</span></div>
-<div><span class="soft">Tasks in progress</span><b>${tasks(p,'progress').length}</b><span class="soft">${tasks(p,'todo').length} more to do</span></div>
-<div><span class="soft">Errors</span><b>${flagged(p,'failed').length}</b><span class="soft">${many(flagged(p,'input').length,'agent')} waiting for an answer</span></div></div>`};
-const dash=p=>`<div class="sec">${figures(p)}</div>
-<div class="sec two"><section><h2>Errors and alerts</h2>${list(alerts(p),'No errors or alerts.')}</section><section><h2>Waiting for your review</h2>${reviewList(p)}</section></div>
-<div class="sec two"><section>${tokenChart(p)}</section><section>${catChart(p)}</section></div>`;
-const cards=()=>`<div class="cards">${Object.entries(P).map(([k,v])=>`<a class="card" href="#/p/${k}/overview"><h3>${k}</h3><p class="soft">${v.about}</p><div class="meter"><i style="width:${v.spent/v.budget*100}%"></i></div><p class="soft">${usd(v.spent)} of ${usd(v.budget)}</p><p>${tasks(k,'review').length} to review, ${tasks(k,'progress').length} in progress</p></a>`).join('')}</div>`;
-const head=(h,sub,extra='',hero='')=>`<header class="top ${hero}"><h1>${h}</h1><p class="soft">${sub}</p>${extra}</header>`;
-
-const V={
- home(){const r=reviews(),f=r[0];return head(r.length?`${many(r.length,'task')} ${r.length===1?'needs':'need'} your review`:'You are all caught up',f?`The oldest has waited ${many(f.wait,'day')}: ${f.title.toLowerCase()}.`:'Pick what the agents should do next.',
- `<div class="acts">${f?`<button class="main" data-task="${f.id}">Review the oldest</button>`:''}<a class="btn" href="#/start">Choose tasks to start</a><a class="btn" href="#/projects">Open a project</a></div>`,'hero')+dash()+`<div class="sec"><h2>Projects</h2>${cards()}</div>`},
- reviews:()=>head('Reviews','Finished work from every project, oldest first.')+`<div class="sec">${reviewList()}</div>`,
- start:()=>head('Choose tasks to start','Agents only pick up tasks you move to To do.')+`<div class="sec">${list(tasks('','proposed').map(t=>`<div>${t.title}<p class="soft">${t.p}, ${t.cat}, ${t.spec}</p></div>${open(t,'Open')}`),'No proposed tasks.')}</div>`,
- projects:()=>head('Projects','Select a project to add its pages to the menu.')+`<div class="sec">${cards()}</div>`,
- overview:p=>head(p,P[p].about,`<div class="acts"><a class="btn main" href="#/p/${p}/tasks">Open tasks</a></div>`)+dash(p),
- tasks:p=>head('Tasks',`${p}: you move tasks to To do and approve them in Review.`)+`<div class="sec scroll"><div class="board">${Object.entries(STATES).map(([s,n])=>`<section><h2>${n}<span>${tasks(p,s).length}</span></h2>${tasks(p,s).map(t=>`<button class="task" data-task="${t.id}"><span>${t.title}${t.flag?'<br>'+tag(t.flag==='failed'?'crit':'',t.flag==='failed'?'Error':'Needs an answer'):''}<span class="soft">${t.cat}${t.cost?', '+usd(t.cost):''}</span></span></button>`).join('')||'<p class="soft">None</p>'}</section>`).join('')}</div></div>`,
- specs:p=>head('Specs',`${p}: every task traces back to a requirement.`)+`<div class="sec scroll"><table><tr><th>Requirement</th><th>Tasks</th><th>Done</th></tr>${[...new Set(tasks(p).map(t=>t.spec))].map(s=>{const x=tasks(p).filter(t=>t.spec===s);return `<tr><td>${s}</td><td>${x.length}</td><td>${x.filter(t=>t.state==='done').length}</td></tr>`}).join('')}</table></div>`,
- settings:p=>head('Project settings',p)+`<div class="sec two"><section><h2>Monthly budget</h2><p>${usd(P[p].spent)} of ${usd(P[p].budget)} used</p><div class="meter"><i style="width:${P[p].spent/P[p].budget*100}%"></i></div><p class="soft">Agents stop when the budget is reached.</p></section><section><h2>Agent for each category</h2><table><tr><th>Category</th><th>Agent</th></tr>${[...new Set(tasks(p).map(t=>t.cat))].map(c=>`<tr><td>${c}</td><td>${AGENT[c]}</td></tr>`).join('')}</table></section></div>`
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>',
+  review: '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+  projects: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+  overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  tasks: '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="4" height="11" rx="1"/><rect x="16" y="4" width="5" height="14" rx="1"/>',
+  specs: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  runs: '<path d="M4 17l6-5-6-5M12 19h8"/>',
+  costs: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  agents: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 14h2M20 14h2"/>',
+  config: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5a5 5 0 0 1 4 5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  open: '<path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  alert: '<path d="M12 9v4M12 17h.01M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  bolt: '<path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  gridView: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+  tableView: '<path d="M3 6h18M3 12h18M3 18h18M8 6v12"/>',
+  close: '<path d="M18 6 6 18M6 6l12 12"/>'
 };
-const GLOBAL={home:'Home',reviews:'Reviews',projects:'Projects'}, LOCAL={overview:'Overview',tasks:'Tasks',specs:'Specs',settings:'Settings'};
-function draw(){
- let [,a='home',b,c]=location.hash.split('/'), page=a, p='';
- if(a==='p'&&P[b]){cur=p=b;page=LOCAL[c]?c:'overview'}
- else if(!['home','reviews','start','projects'].includes(a))page='home';
- $('view').innerHTML=V[page](p);
- $('pick').value=cur;
- const link=(h,n,k,x='')=>`<a href="${h}" ${k===page?'aria-current="page"':''}>${n}<span>${x}</span></a>`;
- $('gnav').innerHTML=Object.entries(GLOBAL).map(([k,n])=>link('#/'+k,n,k,k==='reviews'?tasks('','review').length||'':'')).join('');
- $('pnav').hidden=!cur;
- $('pnav').innerHTML=cur?`<h2>${cur}</h2>`+Object.entries(LOCAL).map(([k,n])=>link(`#/p/${cur}/${k}`,n,k)).join(''):'';
+const ico = (name, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+
+const DAYS = ['25 Dec', '26 Dec', '27 Dec', '28 Dec', '29 Dec', '30 Dec', '31 Dec'];
+const STATES = { proposed: 'Proposed', todo: 'To do', progress: 'In progress', review: 'Review', done: 'Done' };
+const CATS = ['dev', 'frontend', 'docs', 'book'];
+
+const P = {
+  'shop-api': { about: 'Orders and payments API', repo: 'dotland/shop-api', specAdapter: 'OpenSpec', status: 'Active', tokens: [820, 640, 910, 300, 1120, 760, 450], spent: 51.4, budget: 60 },
+  'mobile-app': { about: 'Customer mobile application', repo: 'dotland/mobile-app', specAdapter: 'OpenSpec', status: 'Active', tokens: [540, 610, 380, 720, 690, 850, 500], spent: 38.75, budget: 50 },
+  'docs-site': { about: 'Public product documentation', repo: 'dotland/docs-site', specAdapter: 'OpenSpec', status: 'Active', tokens: [120, 90, 0, 210, 160, 80, 140], spent: 6.1, budget: 20 },
+  'field-guide': { about: 'Illustrated book on birds', repo: 'dotland/field-guide', specAdapter: 'Markdown', status: 'Active', tokens: [60, 0, 110, 90, 40, 70, 30], spent: 3.2, budget: 15 }
+};
+
+const AGENT = {
+  dev: 'Claude Code',
+  frontend: 'Gemini CLI',
+  docs: 'OpenCode · local Qwen',
+  book: 'OpenCode · local Qwen'
+};
+
+const AGENTS_LIST = [
+  { name: 'Claude Code', provider: 'Anthropic (BYOK)', mode: 'API key configured', status: 'Connected', categories: ['dev'], runs: 42 },
+  { name: 'Gemini CLI', provider: 'Google AI (BYOK)', mode: 'API key configured', status: 'Connected', categories: ['frontend'], runs: 29 },
+  { name: 'OpenCode · local Qwen', provider: 'Local Ollama', mode: 'No API cost', status: 'Connected', categories: ['docs', 'book'], runs: 18 },
+  { name: 'Codex CLI', provider: 'OpenAI (BYOK)', mode: 'Key not set', status: 'Disabled', categories: [], runs: 0 }
+];
+
+let T = [
+  [101, 'shop-api', 'dev', 'Return 409 when an order is paid twice', 'review', 'Payments: single charge', 3.1, { wait: 3, checks: '14 of 14 passed', size: '86 changed lines' }],
+  [102, 'shop-api', 'dev', 'Expire unpaid orders after 30 minutes', 'progress', 'Orders: expiry', 2.4, { flag: 'failed', msg: 'Tests failed twice: the clock is not mocked in the expiry test.' }],
+  [103, 'shop-api', 'dev', 'Add an idempotency key to refunds', 'progress', 'Payments: refunds', 1.2, {}],
+  [104, 'shop-api', 'docs', 'Document the refund endpoint', 'todo', 'Payments: refunds', 0, {}],
+  [105, 'shop-api', 'dev', 'Limit login attempts per account', 'proposed', 'Accounts: sign-in', 0, {}],
+  [106, 'shop-api', 'dev', 'Validate currency codes', 'done', 'Payments: currencies', 1.8, {}],
+  [201, 'mobile-app', 'frontend', 'Show order status on the home screen', 'review', 'Home: order status', 2.7, { wait: 1, checks: '9 of 9 passed', size: '142 changed lines' }],
+  [202, 'mobile-app', 'frontend', 'Keep the cart when the app restarts', 'progress', 'Cart: persistence', 1.9, { flag: 'input', msg: 'Should a saved cart expire, and after how long?' }],
+  [203, 'mobile-app', 'frontend', 'Add an empty state to the cart', 'todo', 'Cart: empty state', 0, {}],
+  [204, 'mobile-app', 'dev', 'Retry failed image downloads', 'proposed', 'Catalogue: images', 0, {}],
+  [205, 'mobile-app', 'frontend', 'Support larger text sizes', 'done', 'Accessibility: text', 2.2, {}],
+  [301, 'docs-site', 'docs', 'Write the self-hosting guide', 'review', 'Guides: self-hosting', .4, { wait: 1, checks: 'Links and spelling passed', size: '1 page, 900 words' }],
+  [302, 'docs-site', 'frontend', 'Add search to the sidebar', 'proposed', 'Navigation: search', 0, {}],
+  [303, 'docs-site', 'docs', 'Fix broken links in the API pages', 'done', 'Quality: links', .2, {}],
+  [401, 'field-guide', 'book', 'Draft the chapter on wading birds', 'review', 'Chapter 4: wading birds', .6, { wait: 2, checks: 'Word count and sources passed', size: '2,400 words' }],
+  [402, 'field-guide', 'book', 'Outline the chapter on owls', 'todo', 'Chapter 5: owls', 0, {}]
+].map(([id, p, cat, title, state, spec, cost, x]) => ({ id, p, cat, title, state, spec, cost, ...x }));
+
+const RUNS = [
+  { id: 'run-904', p: 'shop-api', task: 102, agent: 'Claude Code', status: 'Failed', duration: '4m 18s', tokens: 68, cost: 1.4, when: '25 min ago', log: 'Running pytest orders/test_expiry.py...\nFAILED test_unpaid_order_expires_after_30m\nAssertionError: expected status=expired, got status=pending\nCause: clock is not mocked in the expiry test.' },
+  { id: 'run-903', p: 'shop-api', task: 103, agent: 'Claude Code', status: 'Running', duration: '2m 05s', tokens: 41, cost: 0.9, when: 'Now', log: 'Worktree: .worktrees/task-103\nEditing payments/refunds.py...\nAdding Idempotency-Key header validation.' },
+  { id: 'run-902', p: 'shop-api', task: 101, agent: 'Claude Code', status: 'Succeeded', duration: '5m 42s', tokens: 94, cost: 3.1, when: '3 days ago', log: '14 of 14 checks passed.\n86 changed lines across 3 files.\nReady for human review.' },
+  { id: 'run-901', p: 'mobile-app', task: 202, agent: 'Gemini CLI', status: 'Waiting input', duration: '3m 11s', tokens: 52, cost: 1.1, when: '2 hours ago', log: 'Question raised for human:\nShould a saved cart expire, and after how long?' },
+  { id: 'run-899', p: 'mobile-app', task: 201, agent: 'Gemini CLI', status: 'Succeeded', duration: '6m 08s', tokens: 88, cost: 2.7, when: '1 day ago', log: '9 of 9 checks passed.\n142 changed lines across 4 files.' },
+  { id: 'run-895', p: 'docs-site', task: 301, agent: 'OpenCode · local Qwen', status: 'Succeeded', duration: '3m 50s', tokens: 39, cost: 0, when: '1 day ago', log: 'Links and spelling passed.\nGenerated guides/self-hosting.md (900 words).' },
+  { id: 'run-892', p: 'field-guide', task: 401, agent: 'OpenCode · local Qwen', status: 'Succeeded', duration: '4m 22s', tokens: 44, cost: 0, when: '2 days ago', log: 'Word count (2,400) and citation checks passed.' }
+];
+
+const USERS = [
+  { id: 1, name: 'Hamza Saii', email: 'hamza@dotland.example', role: 'Admin', scope: 'All projects', status: 'Active', last: 'Online now' },
+  { id: 2, name: 'Clara Martin', email: 'clara@dotland.example', role: 'Reviewer', scope: 'shop-api, mobile-app', status: 'Active', last: '2 hours ago' },
+  { id: 3, name: 'Yassine Benali', email: 'yassine@dotland.example', role: 'Maintainer', scope: 'docs-site', status: 'Active', last: 'Yesterday' },
+  { id: 4, name: 'Nora Haddad', email: 'nora@dotland.example', role: 'Viewer', scope: 'field-guide', status: 'Invited', last: 'Never' }
+];
+
+const CONFIG = {
+  workspace: 'Dotland Studio',
+  language: 'English',
+  budgetWarn: 80,
+  specAdapter: 'OpenSpec',
+  boardAdapter: 'Built-in board',
+  executorAdapter: 'Git worktree',
+  gateTodo: true,
+  gateDone: true,
+  autoChecks: true
+};
+
+const sum = a => a.reduce((x, y) => x + y, 0);
+const usd = n => '$' + n.toFixed(2);
+const tok = k => k >= 1000 ? (k / 1000).toFixed(1) + 'M' : k + 'K';
+const many = (n, one, more = one + 's') => n + ' ' + (n === 1 ? one : more);
+const initials = s => s.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tasks = (p, s) => T.filter(t => (!p || t.p === p) && (!s || t.state === s));
+const flagged = (p, f) => tasks(p, 'progress').filter(t => t.flag === f);
+const reviews = p => tasks(p, 'review').sort((a, b) => (b.wait || 0) - (a.wait || 0));
+
+let cur = '';
+let projView = 'grid'; // 'grid' (data grid table) | 'cards'
+let projSearch = '';
+let projFilter = 'all'; // 'all' | 'review' | 'budget' | 'error'
+let toastTimer;
+
+function toast(msg) {
+  const el = $('toast');
+  el.innerHTML = `${ico('check', 'ico-sm')}<span>${esc(msg)}</span>`;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
-function show(id){
- const t=T.find(t=>t.id===id), act=(s,n,m='')=>`<button class="${m}" data-to="${s}" data-id="${id}">${n}</button>`;
- const b={proposed:act('todo','Move to To do','main'),todo:act('proposed','Move back to Proposed'),done:'',
-  review:act('done','Approve','main')+act('progress','Request changes'),
-  progress:t.flag?act('progress',t.flag==='failed'?'Retry':'Send answer','main'):''}[t.state];
- $('dlg').innerHTML=`<p class="soft">${t.p}, task ${t.id}</p><h2 id="dt">${t.title}</h2>
- <dl><dt>State</dt><dd>${STATES[t.state]}</dd><dt>Requirement</dt><dd>${t.spec}</dd><dt>Category</dt><dd>${t.cat}</dd><dt>Agent</dt><dd>${AGENT[t.cat]}</dd><dt>Cost</dt><dd>${usd(t.cost)}</dd>${t.state==='review'&&t.checks?`<dt>Checks</dt><dd>${t.checks}</dd><dt>Size</dt><dd>${t.size}</dd>`:''}</dl>
- ${t.flag?`<p>${tag(t.flag==='failed'?'crit':'',t.flag==='failed'?'Error':'Agent needs an answer')}</p><p>${t.msg}</p>`:''}${t.flag==='input'?'<label for="ans" class="soft">Your answer</label><textarea id="ans"></textarea>':''}
- <div class="acts">${b}<button data-close>Close</button></div>`;
- if(!$('dlg').open)$('dlg').showModal();
+
+const chip = (cls, text, icon = '') => `<span class="chip ${cls}">${icon ? ico(icon, 'ico-sm') : ''}${esc(text)}</span>`;
+const statusChip = flag => flag === 'failed' ? chip('crit', 'Error', 'alert') : flag === 'input' ? chip('warn', 'Needs answer', 'clock') : '';
+const meter = (spent, budget) => {
+  const pct = Math.min(100, Math.round((spent / Math.max(1, budget)) * 100));
+  const cls = pct >= 95 ? 'crit' : pct >= CONFIG.budgetWarn ? 'warn' : '';
+  return `<div class="meter ${cls}" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`;
+};
+
+const daily = p => DAYS.map((_, i) => sum(Object.entries(P).filter(([k]) => !p || k === p).map(([, v]) => v.tokens[i])));
+
+const tokenChart = p => {
+  const d = daily(p), m = Math.max(1, ...d);
+  return `<h2>Tokens per day</h2>
+  <div class="cols">${d.map((v, i) => `<div class="tip" tabindex="0" role="img" aria-label="${DAYS[i]}: ${tok(v)} tokens" data-tip="${DAYS[i]}: ${tok(v)}">${v === m && v > 0 ? `<span>${tok(v)}</span>` : ''}<i style="height:${Math.max(v > 0 ? 4 : 0, (v / m) * 82)}%"></i></div>`).join('')}</div>
+  <div class="days">${DAYS.map(x => `<span>${x}</span>`).join('')}</div>
+  <details><summary>Show as a table</summary><table class="grid" style="margin-top:8px"><thead><tr><th>Day</th><th>Tokens</th></tr></thead><tbody>${d.map((v, i) => `<tr><td>${DAYS[i]}</td><td>${tok(v)}</td></tr>`).join('')}</tbody></table></details>`;
+};
+
+const catChart = p => {
+  const c = CATS.map(k => [k, tasks(p).filter(t => t.cat === k && t.state !== 'done').length]).filter(x => x[1]);
+  const m = Math.max(1, ...c.map(x => x[1]));
+  return `<h2>Open tasks by category</h2>
+  ${c.map(([k, n]) => `<div class="bar-row"><span>${esc(k)}</span><div class="bar-track"><i style="width:${(n / m) * 100}%"></i></div><strong>${n}</strong></div>`).join('') || '<p class="soft">No open tasks.</p>'}`;
+};
+
+const figures = p => {
+  const v = p ? [P[p]] : Object.values(P);
+  const s = sum(v.map(x => x.spent)), b = sum(v.map(x => x.budget));
+  return `<div class="figs">
+    <div class="kpi"><div><span class="soft">Tokens, last 7 days</span><b>${tok(sum(daily(p)))}</b><span class="soft">${p ? esc(p) : 'All projects'}</span></div><span class="kpi-ico">${ico('bolt')}</span></div>
+    <div class="kpi"><div><span class="soft">Spent this month</span><b>${usd(s)}</b><span class="soft">of ${usd(b)} budget</span></div><span class="kpi-ico ${s / Math.max(1, b) >= CONFIG.budgetWarn / 100 ? 'warn' : 'good'}">${ico('costs')}</span></div>
+    <div class="kpi"><div><span class="soft">Tasks in progress</span><b>${tasks(p, 'progress').length}</b><span class="soft">${tasks(p, 'todo').length} queued in To do</span></div><span class="kpi-ico">${ico('tasks')}</span></div>
+    <div class="kpi"><div><span class="soft">Errors &amp; questions</span><b>${flagged(p, 'failed').length + flagged(p, 'input').length}</b><span class="soft">${flagged(p, 'failed').length} error · ${flagged(p, 'input').length} waiting</span></div><span class="kpi-ico ${flagged(p, 'failed').length ? 'crit' : 'good'}">${ico('alert')}</span></div>
+  </div>`;
+};
+
+const reviewList = p => {
+  const items = reviews(p);
+  if (!items.length) return '<p class="soft">Nothing is waiting for your review.</p>';
+  return `<ul class="list">${items.map(t => `<li>
+    <div>
+      <span class="row-title">${esc(t.title)}</span>
+      <div class="item-meta">
+        ${!p ? chip('', t.p) : ''}
+        ${chip('primary', t.cat)}
+        <span class="soft">Waiting ${many(t.wait || 1, 'day')}</span>
+      </div>
+    </div>
+    <button class="soft-btn sm" data-task="${t.id}">Review</button>
+  </li>`).join('')}</ul>`;
+};
+
+const alertsList = p => {
+  const items = [
+    ...flagged(p, 'failed').map(t => `<li><div><div style="margin-bottom:4px">${chip('crit', 'Error', 'alert')}</div><span class="row-title">${esc(t.title)}</span><p class="soft">${esc(t.p)}: ${esc(t.msg)}</p></div><button class="sm" data-task="${t.id}">Open</button></li>`),
+    ...flagged(p, 'input').map(t => `<li><div><div style="margin-bottom:4px">${chip('warn', 'Agent needs an answer', 'clock')}</div><span class="row-title">${esc(t.title)}</span><p class="soft">${esc(t.p)}: ${esc(t.msg)}</p></div><button class="sm" data-task="${t.id}">Answer</button></li>`),
+    ...Object.entries(P).filter(([k, v]) => (!p || k === p) && v.spent / Math.max(1, v.budget) >= CONFIG.budgetWarn / 100).map(([k, v]) => `<li><div><div style="margin-bottom:4px">${chip('warn', 'Budget almost used', 'alert')}</div><span class="row-title">${esc(k)} (${Math.round(v.spent / Math.max(1, v.budget) * 100)}% used)</span><p class="soft">${usd(v.spent)} of ${usd(v.budget)} monthly budget</p></div><a class="btn sm" href="#/p/${k}/costs">Budget</a></li>`)
+  ];
+  return items.length ? `<ul class="list">${items.join('')}</ul>` : '<p class="soft">No errors or alerts.</p>';
+};
+
+const dash = p => `${figures(p)}
+<div class="sec two">
+  <section class="paper"><h2>Errors and alerts</h2>${alertsList(p)}</section>
+  <section class="paper"><h2>Waiting for your review</h2>${reviewList(p)}</section>
+</div>
+<div class="sec two">
+  <section class="paper">${tokenChart(p)}</section>
+  <section class="paper">${catChart(p)}</section>
+</div>`;
+
+const pageHead = (title, sub, actions = '') => `<div class="page-head"><div><h1>${esc(title)}</h1><p class="soft">${esc(sub)}</p></div><div class="acts">${actions}</div></div>`;
+
+function filteredProjects() {
+  return Object.entries(P).filter(([k, v]) => {
+    const q = projSearch.trim().toLowerCase();
+    if (q && !k.toLowerCase().includes(q) && !v.about.toLowerCase().includes(q) && !v.repo.toLowerCase().includes(q)) return false;
+    if (projFilter === 'review') return tasks(k, 'review').length > 0;
+    if (projFilter === 'budget') return v.spent / Math.max(1, v.budget) >= CONFIG.budgetWarn / 100;
+    if (projFilter === 'error') return flagged(k, 'failed').length + flagged(k, 'input').length > 0;
+    return true;
+  });
 }
-document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.task)show(+b.dataset.task);
- else if(b.dataset.to){const t=T.find(t=>t.id===+b.dataset.id);t.state=b.dataset.to;delete t.flag;$('dlg').close();draw()}
- else if('close' in b.dataset)$('dlg').close();
+
+function projectsTable(entries) {
+  if (!entries.length) return `<div style="padding:28px;text-align:center"><p class="soft">No projects match this filter.</p></div>`;
+  return `<div class="scroll"><table class="grid">
+    <thead><tr><th>Project</th><th>Adapter</th><th>Progress / Review</th><th>Monthly Budget</th><th>Alerts</th><th style="text-align:right">Actions</th></tr></thead>
+    <tbody>${entries.map(([k, v]) => {
+      const rv = tasks(k, 'review').length;
+      const pr = tasks(k, 'progress').length;
+      const err = flagged(k, 'failed').length;
+      const pct = Math.round(v.spent / Math.max(1, v.budget) * 100);
+      return `<tr class="${cur === k ? 'selected' : ''}">
+        <td>
+          <span class="row-title">${esc(k)} ${cur === k ? chip('primary', 'Selected') : ''}</span>
+          <span class="soft">${esc(v.about)}</span>
+        </td>
+        <td><span class="chip">${esc(v.specAdapter)}</span></td>
+        <td><span class="soft">${rv} to review · ${pr} active</span></td>
+        <td style="min-width:170px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><strong>${usd(v.spent)}</strong><span class="soft">of ${usd(v.budget)} (${pct}%)</span></div>
+          ${meter(v.spent, v.budget)}
+        </td>
+        <td>${err ? chip('crit', `${err} error`, 'alert') : pct >= CONFIG.budgetWarn ? chip('warn', 'Budget', 'alert') : chip('good', 'Healthy', 'check')}</td>
+        <td><div class="actions-cell">
+          <a class="btn main sm" href="#/p/${k}/overview">${ico('open', 'ico-sm')}Open</a>
+          <a class="btn sm" href="#/p/${k}/tasks">Tasks</a>
+          <a class="btn sm" href="#/p/${k}/settings">Settings</a>
+        </div></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`;
+}
+
+function projectsCards(entries) {
+  if (!entries.length) return `<p class="soft">No projects match this filter.</p>`;
+  return `<div class="cards" style="padding:16px">${entries.map(([k, v]) => {
+    const rv = tasks(k, 'review').length;
+    const pr = tasks(k, 'progress').length;
+    const pct = Math.round(v.spent / Math.max(1, v.budget) * 100);
+    return `<article class="pcard ${cur === k ? 'active' : ''}">
+      <div class="pcard-top">
+        <div><h3>${esc(k)}</h3><p class="soft">${esc(v.about)}</p></div>
+        ${cur === k ? chip('primary', 'Open') : chip('', v.specAdapter)}
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px"><strong>${usd(v.spent)}</strong><span class="soft">of ${usd(v.budget)} (${pct}%)</span></div>
+        ${meter(v.spent, v.budget)}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${rv ? chip('primary', `${rv} to review`) : chip('good', '0 to review', 'check')}
+        ${chip('', `${pr} active`)}
+      </div>
+      <div class="pcard-foot">
+        <a class="btn main sm" style="flex:1" href="#/p/${k}/overview">${ico('open', 'ico-sm')}Open project</a>
+        <a class="btn sm" href="#/p/${k}/settings">Settings</a>
+      </div>
+    </article>`;
+  }).join('')}</div>`;
+}
+
+const V = {
+  home() {
+    const r = reviews(), f = r[0];
+    return `<section class="hero hero-bg">
+      <div>
+        <h1>${r.length ? `${many(r.length, 'task')} ${r.length === 1 ? 'needs' : 'need'} your review` : 'You are all caught up'}</h1>
+        <p class="soft">${f ? `Oldest waiting ${many(f.wait, 'day')}: ${esc(f.title.toLowerCase())}.` : 'Pick what the agents should work on next across your portfolio.'}</p>
+      </div>
+      <div class="acts">
+        ${f ? `<button class="main" data-task="${f.id}">${ico('review', 'ico-sm')}Review oldest</button>` : ''}
+        <a class="btn soft-btn" href="#/start">Choose tasks to start</a>
+        <a class="btn" href="#/projects">${ico('projects', 'ico-sm')}Projects</a>
+      </div>
+    </section>
+    ${dash()}
+    <div class="sec paper flush">
+      <div class="paper-head">
+        <h2>Projects</h2>
+        <div class="acts">
+          <button class="sm main" data-new-project>${ico('plus', 'ico-sm')}New project</button>
+          <a class="btn sm" href="#/projects">View all</a>
+        </div>
+      </div>
+      ${projectsTable(Object.entries(P))}
+    </div>`;
+  },
+
+  reviews: () => pageHead('Reviews', 'Finished work from every project, oldest first.') + `<section class="paper">${reviewList()}</section>`,
+
+  start: () => pageHead('Choose tasks to start', 'Agents only pick up tasks you move from Proposed to To do.') +
+    `<section class="paper">${tasks('', 'proposed').length ? `<ul class="list">${tasks('', 'proposed').map(t => `<li>
+      <div><span class="row-title">${esc(t.title)}</span><div class="item-meta">${chip('', t.p)}${chip('primary', t.cat)}<span class="soft">${esc(t.spec)}</span></div></div>
+      <div class="acts"><button class="main sm" data-to="todo" data-id="${t.id}">Move to To do</button><button class="sm" data-task="${t.id}">Open</button></div>
+    </li>`).join('')}</ul>` : '<p class="soft">No proposed tasks right now.</p>'}</section>`,
+
+  projects() {
+    const entries = filteredProjects();
+    return pageHead(
+      'Projects',
+      'Select a project from the grid to expand its nested menu, or add a new project.',
+      `<button class="main" data-new-project>${ico('plus', 'ico-sm')}Add project</button>`
+    ) + `<section class="paper flush">
+      <div class="paper-head">
+        <div class="toolbar" style="width:100%">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1">
+            <div class="search-box">${ico('search', 'ico-sm')}<input type="search" id="projSearch" placeholder="Search projects…" value="${esc(projSearch)}" aria-label="Search projects"></div>
+            <button class="chip filter" data-pfilter="all" aria-pressed="${projFilter === 'all'}">All (${Object.keys(P).length})</button>
+            <button class="chip filter" data-pfilter="review" aria-pressed="${projFilter === 'review'}">Needs review</button>
+            <button class="chip filter" data-pfilter="budget" aria-pressed="${projFilter === 'budget'}">Near budget</button>
+            <button class="chip filter" data-pfilter="error" aria-pressed="${projFilter === 'error'}">Alerts</button>
+          </div>
+          <div class="seg" role="group" aria-label="Project layout">
+            <button data-pview="grid" aria-pressed="${projView === 'grid'}" title="Data grid">${ico('tableView', 'ico-sm')}Grid</button>
+            <button data-pview="cards" aria-pressed="${projView === 'cards'}" title="Card grid">${ico('gridView', 'ico-sm')}Cards</button>
+          </div>
+        </div>
+      </div>
+      ${projView === 'grid' ? projectsTable(entries) : projectsCards(entries)}
+    </section>`;
+  },
+
+  overview: p => pageHead(p, P[p].about + ' · ' + P[p].repo, `<a class="btn main" href="#/p/${p}/tasks">${ico('tasks', 'ico-sm')}Open task board</a><a class="btn" href="#/p/${p}/runs">${ico('runs', 'ico-sm')}Runs &amp; Logs</a>`) + dash(p),
+
+  tasks: p => pageHead('Tasks', `${p}: drag or open a card to move it to To do or approve it in Review.`, `<button class="main" data-new-task="${p}">${ico('plus', 'ico-sm')}New task</button>`) +
+    `<div class="scroll"><div class="board">${Object.entries(STATES).map(([s, n]) => {
+      const list = tasks(p, s);
+      return `<section class="col">
+        <div class="col-head"><span>${n}</span><span class="badge subtle">${list.length}</span></div>
+        ${list.map(t => `<button class="task-card" data-task="${t.id}">
+          <span>${esc(t.title)}</span>
+          <div class="task-card-meta">
+            ${chip('primary', t.cat)}
+            ${t.flag ? statusChip(t.flag) : ''}
+            ${t.cost ? `<span class="soft">${usd(t.cost)}</span>` : ''}
+          </div>
+        </button>`).join('') || '<p class="soft" style="padding:4px">No tasks</p>'}
+      </section>`;
+    }).join('')}</div></div>`,
+
+  specs: p => {
+    const specs = [...new Set(tasks(p).map(t => t.spec))];
+    return pageHead('Specs', `${p}: every task traces back to a requirement in ${P[p].specAdapter}.`) +
+      `<section class="paper flush"><div class="scroll"><table class="grid">
+        <thead><tr><th>Requirement</th><th>Tasks</th><th>Done</th><th style="min-width:160px">Completion</th><th>Status</th></tr></thead>
+        <tbody>${specs.length ? specs.map(s => {
+          const x = tasks(p).filter(t => t.spec === s);
+          const done = x.filter(t => t.state === 'done').length;
+          const pct = Math.round((done / Math.max(1, x.length)) * 100);
+          return `<tr>
+            <td><span class="row-title">${esc(s)}</span></td>
+            <td>${x.length}</td>
+            <td>${done}</td>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="meter" style="flex:1;margin:0"><i style="width:${pct}%"></i></div><span class="soft">${pct}%</span></div></td>
+            <td>${done === x.length ? chip('good', 'Completed', 'check') : chip('info', 'In progress')}</td>
+          </tr>`;
+        }).join('') : '<tr><td colspan="5" class="soft">No requirements yet.</td></tr>'}</tbody>
+      </table></div></section>`;
+  },
+
+  runs: p => {
+    const items = RUNS.filter(r => r.p === p);
+    return pageHead('Runs & Logs', `${p}: recent agent executions, durations, tokens and logs.`) +
+      `<section class="paper flush"><div class="scroll"><table class="grid">
+        <thead><tr><th>Run</th><th>Task</th><th>Agent</th><th>Status</th><th>Duration</th><th>Tokens / Cost</th><th>Started</th><th style="text-align:right">Action</th></tr></thead>
+        <tbody>${items.length ? items.map(r => {
+          const t = T.find(x => x.id === r.task);
+          const st = r.status === 'Succeeded' ? chip('good', r.status, 'check') : r.status === 'Failed' ? chip('crit', r.status, 'alert') : r.status === 'Waiting input' ? chip('warn', r.status, 'clock') : chip('info', r.status, 'bolt');
+          return `<tr>
+            <td class="mono">${esc(r.id)}</td>
+            <td><span class="row-title">${t ? esc(t.title) : '#' + r.task}</span></td>
+            <td>${esc(r.agent)}</td>
+            <td>${st}</td>
+            <td>${esc(r.duration)}</td>
+            <td>${tok(r.tokens)} · ${usd(r.cost)}</td>
+            <td class="soft">${esc(r.when)}</td>
+            <td style="text-align:right"><button class="sm" data-run="${esc(r.id)}">View log</button></td>
+          </tr>`;
+        }).join('') : '<tr><td colspan="8" class="soft">No agent runs recorded for this project yet.</td></tr>'}</tbody>
+      </table></div></section>`;
+  },
+
+  costs: p => {
+    const v = P[p];
+    const pct = Math.round(v.spent / Math.max(1, v.budget) * 100);
+    const byCat = CATS.map(c => [c, sum(tasks(p).filter(t => t.cat === c).map(t => t.cost))]).filter(x => x[1] > 0);
+    return pageHead('Costs & Budget', `${p}: spending against monthly cap and cost breakdown.`) +
+      `<div class="two">
+        <section class="paper">
+          <h2>Monthly budget</h2>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <b style="font-size:28px">${usd(v.spent)}</b>
+            <span class="soft">of ${usd(v.budget)} (${pct}%)</span>
+          </div>
+          ${meter(v.spent, v.budget)}
+          <p class="soft" style="margin-top:8px">Warning triggers at ${CONFIG.budgetWarn}%. Agents pause automatically at 100%.</p>
+          <div class="acts" style="margin-top:14px"><a class="btn sm soft-btn" href="#/p/${p}/settings">Edit budget limit</a></div>
+        </section>
+        <section class="paper">
+          <h2>Cost by category</h2>
+          ${byCat.length ? `<table class="grid"><thead><tr><th>Category</th><th>Agent</th><th style="text-align:right">Spent</th></tr></thead><tbody>${byCat.map(([c, cost]) => `<tr><td>${chip('primary', c)}</td><td>${esc(AGENT[c])}</td><td style="text-align:right"><strong>${usd(cost)}</strong></td></tr>`).join('')}</tbody></table>` : '<p class="soft">No API spend recorded yet.</p>'}
+        </section>
+      </div>
+      <section class="sec paper">${tokenChart(p)}</section>`;
+  },
+
+  settings: p => {
+    const v = P[p];
+    return pageHead('Project settings', `${p}: limits, repository metadata and category routing.`) +
+      `<div class="two">
+        <section class="paper">
+          <h2>Budget &amp; metadata</h2>
+          <form id="projSettingsForm" data-project="${p}" style="display:grid;gap:12px">
+            <div class="field"><label for="psAbout">Description</label><input type="text" id="psAbout" value="${esc(v.about)}"></div>
+            <div class="field"><label for="psRepo">Repository</label><input type="text" id="psRepo" value="${esc(v.repo)}"></div>
+            <div class="field"><label for="psBudget">Monthly budget (USD)</label><input type="number" id="psBudget" min="5" step="5" value="${v.budget}"></div>
+            <div class="field"><label for="psSpec">Spec adapter</label>
+              <select id="psSpec">${['OpenSpec', 'Markdown', 'Custom'].map(s => `<option ${v.specAdapter === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+            </div>
+            <div class="acts"><button type="submit" class="main">Save project settings</button></div>
+          </form>
+        </section>
+        <section class="paper">
+          <h2>Agent routing by category</h2>
+          <table class="grid">
+            <thead><tr><th>Category</th><th>Assigned agent</th></tr></thead>
+            <tbody>${CATS.map(c => `<tr><td>${chip('primary', c)}</td><td>
+              <select data-route-cat="${c}" aria-label="Agent for ${c}">
+                ${['Claude Code', 'Gemini CLI', 'OpenCode · local Qwen', 'Codex CLI'].map(a => `<option ${AGENT[c] === a ? 'selected' : ''}>${a}</option>`).join('')}
+              </select>
+            </td></tr>`).join('')}</tbody>
+          </table>
+          <p class="soft" style="margin-top:10px">Changes apply to future tasks moved to To do.</p>
+        </section>
+      </div>`;
+  },
+
+  agents: () => pageHead('Agents & Models', 'Execution agents and bring-your-own-key (BYOK) providers.', `<button class="main" data-toast-msg="Add agent dialog is out of mockup scope">${ico('plus', 'ico-sm')}Add adapter</button>`) +
+    `<div class="cards">${AGENTS_LIST.map(a => `<article class="pcard">
+      <div class="pcard-top">
+        <div><h3>${esc(a.name)}</h3><p class="soft">${esc(a.provider)}</p></div>
+        ${a.status === 'Connected' ? chip('good', 'Connected', 'check') : chip('', 'Disabled')}
+      </div>
+      <p class="soft">${esc(a.mode)} · ${a.runs} runs this month</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${a.categories.length ? a.categories.map(c => chip('primary', c)).join('') : '<span class="soft">No categories assigned</span>'}</div>
+    </article>`).join('')}</div>`,
+
+  config: () => pageHead('General config', 'Workspace defaults, adapters, human gates and appearance.') +
+    `<div class="two">
+      <section class="paper">
+        <h2>Workspace &amp; defaults</h2>
+        <form id="configForm" style="display:grid;gap:12px">
+          <div class="field"><label for="cfgWs">Workspace name</label><input type="text" id="cfgWs" value="${esc(CONFIG.workspace)}"></div>
+          <div class="field"><label for="cfgWarn">Budget alert threshold (%)</label><input type="number" id="cfgWarn" min="50" max="100" value="${CONFIG.budgetWarn}"></div>
+          <div class="field"><label for="cfgSpec">Default spec adapter</label><select id="cfgSpec">${['OpenSpec', 'Markdown'].map(x => `<option ${CONFIG.specAdapter === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+          <div class="field"><label for="cfgBoard">Default board adapter</label><select id="cfgBoard">${['Built-in board', 'GitHub Issues', 'Plane'].map(x => `<option ${CONFIG.boardAdapter === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+          <div class="field"><label for="cfgExec">Default executor</label><select id="cfgExec">${['Git worktree', 'Container sandbox'].map(x => `<option ${CONFIG.executorAdapter === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+          <div class="acts"><button type="submit" class="main">Save config</button></div>
+        </form>
+      </section>
+      <section class="paper">
+        <h2>Human gates &amp; appearance</h2>
+        <div class="switch-row">
+          <div><span class="row-title">Require human approval to start</span><p class="soft">Agents only run tasks moved to To do.</p></div>
+          <label class="switch"><input type="checkbox" data-cfg="gateTodo" ${CONFIG.gateTodo ? 'checked' : ''}><span aria-hidden="true"></span></label>
+        </div>
+        <div class="switch-row">
+          <div><span class="row-title">Require human review to mark Done</span><p class="soft">Finished work waits in the Review queue.</p></div>
+          <label class="switch"><input type="checkbox" data-cfg="gateDone" ${CONFIG.gateDone ? 'checked' : ''}><span aria-hidden="true"></span></label>
+        </div>
+        <div class="switch-row">
+          <div><span class="row-title">Run automated checks before Review</span><p class="soft">Tests, linting and spelling checks.</p></div>
+          <label class="switch"><input type="checkbox" data-cfg="autoChecks" ${CONFIG.autoChecks ? 'checked' : ''}><span aria-hidden="true"></span></label>
+        </div>
+        <div class="switch-row">
+          <div><span class="row-title">Brand palette preview</span><p class="soft">Dotland pink · magenta · violet</p></div>
+          <div style="display:flex;gap:6px">
+            <span title="#e26bbd" style="width:20px;height:20px;border-radius:50%;background:#e26bbd;display:inline-block"></span>
+            <span title="#b10dc9" style="width:20px;height:20px;border-radius:50%;background:#b10dc9;display:inline-block"></span>
+            <span title="#9067ee" style="width:20px;height:20px;border-radius:50%;background:#9067ee;display:inline-block"></span>
+          </div>
+        </div>
+      </section>
+    </div>`,
+
+  users: () => pageHead('User management', 'Invite team members and manage roles and project access.', `<button class="main" data-invite-user>${ico('plus', 'ico-sm')}Invite user</button>`) +
+    `<section class="paper flush"><div class="scroll"><table class="grid">
+      <thead><tr><th>User</th><th>Role</th><th>Project scope</th><th>Status</th><th>Last active</th><th style="text-align:right">Actions</th></tr></thead>
+      <tbody>${USERS.map(u => `<tr>
+        <td><div class="cell-user"><span class="cell-avatar">${initials(u.name)}</span><div><span class="row-title">${esc(u.name)}</span><span class="soft">${esc(u.email)}</span></div></div></td>
+        <td>${u.role === 'Admin' ? chip('primary', u.role) : chip('', u.role)}</td>
+        <td>${esc(u.scope)}</td>
+        <td>${u.status === 'Active' ? chip('good', 'Active', 'check') : chip('warn', 'Invited', 'clock')}</td>
+        <td class="soft">${esc(u.last)}</td>
+        <td style="text-align:right"><button class="sm" data-toast-msg="Role editor opens here in production">Edit role</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div></section>`
+};
+
+const PROJECT_MENU = [
+  ['overview', 'Overview', 'overview'],
+  ['tasks', 'Tasks', 'tasks'],
+  ['specs', 'Specs', 'specs'],
+  ['runs', 'Runs & Logs', 'runs'],
+  ['costs', 'Costs & Budget', 'costs'],
+  ['settings', 'Settings', 'settings']
+];
+
+function draw() {
+  let [, a = 'home', b, c] = location.hash.split('/');
+  let page = a, p = '';
+  const validGlobal = ['home', 'reviews', 'start', 'projects', 'agents', 'config', 'users'];
+  if (a === 'p' && P[b]) {
+    cur = p = b;
+    page = PROJECT_MENU.some(([k]) => k === c) ? c : 'overview';
+  } else if (!validGlobal.includes(a)) {
+    page = 'home';
+  }
+
+  $('view').innerHTML = V[page](p);
+  renderProjectPicker();
+  $('pick').value = cur;
+
+  const navLink = (href, label, icon, active, badge = '') =>
+    `<a href="${href}" ${active ? 'aria-current="page"' : ''}><span class="nav-item-l">${ico(icon)}<span>${esc(label)}</span></span>${badge}</a>`;
+
+  const revCount = tasks('', 'review').length;
+  const nested = cur ? `<div class="nested-wrap" aria-label="${esc(cur)} menu">
+    <div class="nested-head">
+      <span style="display:flex;align-items:center;gap:7px;overflow:hidden"><i class="proj-dot"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(cur)}</span></span>
+      <button type="button" data-clear-project title="Close project menu" aria-label="Close ${esc(cur)} menu">${ico('close', 'ico-sm')}</button>
+    </div>
+    ${PROJECT_MENU.map(([k, n, ic]) => navLink(`#/p/${cur}/${k}`, n, ic, a === 'p' && page === k)).join('')}
+  </div>` : '';
+
+  $('sidenav').innerHTML = `
+    <div class="nav-section">
+      <div class="nav-label">Menu</div>
+      ${navLink('#/home', 'Home', 'home', page === 'home')}
+      ${navLink('#/reviews', 'Reviews', 'review', page === 'reviews', revCount ? `<span class="badge">${revCount}</span>` : '')}
+      ${navLink('#/projects', 'Projects', 'projects', page === 'projects', `<span class="badge subtle">${Object.keys(P).length}</span>`)}
+      ${nested}
+    </div>
+    <div class="nav-section" style="margin-top:8px">
+      <div class="nav-label">Administration</div>
+      ${navLink('#/agents', 'Agents & Models', 'agents', page === 'agents')}
+      ${navLink('#/config', 'General Config', 'config', page === 'config')}
+      ${navLink('#/users', 'User Management', 'users', page === 'users')}
+    </div>`;
+
+  // Breadcrumbs
+  const labels = { home: 'Home', reviews: 'Reviews', start: 'Choose tasks', projects: 'Projects', agents: 'Agents & Models', config: 'General Config', users: 'User Management' };
+  if (a === 'p' && p) {
+    const subLabel = PROJECT_MENU.find(([k]) => k === page)?.[1] || 'Overview';
+    $('crumbs').innerHTML = `<a href="#/projects">Projects</a><span>/</span><a href="#/p/${p}/overview">${esc(p)}</a><span>/</span><strong>${esc(subLabel)}</strong>`;
+  } else {
+    $('crumbs').innerHTML = `<strong>${esc(labels[page] || 'Home')}</strong>`;
+  }
+
+  document.body.classList.remove('drawer-open');
+}
+
+function renderProjectPicker() {
+  $('pick').innerHTML = '<option value="">All projects</option>' + Object.keys(P).map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join('');
+}
+
+function openDialog(html) {
+  $('dlg').innerHTML = html;
+  if (!$('dlg').open) $('dlg').showModal();
+}
+
+function showTask(id) {
+  const t = T.find(x => x.id === id);
+  if (!t) return;
+  const act = (s, label, cls = '') => `<button class="${cls}" data-to="${s}" data-id="${id}">${label}</button>`;
+  const actions = {
+    proposed: act('todo', 'Move to To do', 'main'),
+    todo: act('proposed', 'Move back to Proposed'),
+    done: '',
+    review: act('progress', 'Request changes') + act('done', 'Approve', 'main'),
+    progress: t.flag ? act('progress', t.flag === 'failed' ? 'Retry' : 'Send answer', 'main') : ''
+  }[t.state];
+
+  openDialog(`
+    <div class="dlg-head">
+      <div><p class="soft">${esc(t.p)} · task #${t.id}</p><h2 id="dt">${esc(t.title)}</h2></div>
+      <button class="icon ghost" data-close aria-label="Close">${ico('x')}</button>
+    </div>
+    <div class="dlg-body">
+      <dl class="kv">
+        <dt>State</dt><dd>${chip(t.state === 'done' ? 'good' : t.state === 'review' ? 'primary' : '', STATES[t.state])}</dd>
+        <dt>Requirement</dt><dd>${esc(t.spec)}</dd>
+        <dt>Category</dt><dd>${chip('primary', t.cat)}</dd>
+        <dt>Agent</dt><dd>${esc(AGENT[t.cat] || 'Unassigned')}</dd>
+        <dt>Cost</dt><dd>${usd(t.cost)}</dd>
+        ${t.state === 'review' && t.checks ? `<dt>Checks</dt><dd>${esc(t.checks)}</dd><dt>Size</dt><dd>${esc(t.size)}</dd>` : ''}
+      </dl>
+      ${t.flag ? `<div class="callout ${t.flag === 'failed' ? 'crit' : 'warn'}"><strong>${t.flag === 'failed' ? 'Error' : 'Agent needs an answer'}</strong><p>${esc(t.msg)}</p></div>` : ''}
+      ${t.flag === 'input' ? `<div class="field"><label for="ans">Your answer</label><textarea id="ans" placeholder="Type your reply to the agent…"></textarea></div>` : ''}
+      ${t.state === 'review' ? `<div class="field"><label for="revNote">Comment (optional for requesting changes)</label><textarea id="revNote" placeholder="Notes for the agent…"></textarea></div>` : ''}
+    </div>
+    <div class="dlg-foot"><button data-close>Close</button>${actions}</div>
+  `);
+}
+
+function showNewProject() {
+  openDialog(`
+    <form id="newProjForm">
+      <div class="dlg-head">
+        <div><p class="soft">Portfolio</p><h2 id="dt">Add new project</h2></div>
+        <button type="button" class="icon ghost" data-close aria-label="Close">${ico('x')}</button>
+      </div>
+      <div class="dlg-body">
+        <div class="field"><label for="npSlug">Project slug</label><input type="text" id="npSlug" required placeholder="e.g. billing-portal" pattern="[a-z0-9-]+"></div>
+        <div class="field"><label for="npAbout">Description</label><input type="text" id="npAbout" required placeholder="Short summary of the project"></div>
+        <div class="field"><label for="npRepo">Repository</label><input type="text" id="npRepo" placeholder="dotland/billing-portal"></div>
+        <div class="two" style="gap:12px">
+          <div class="field"><label for="npBudget">Monthly budget (USD)</label><input type="number" id="npBudget" min="5" step="5" value="40"></div>
+          <div class="field"><label for="npSpec">Spec adapter</label><select id="npSpec"><option>OpenSpec</option><option>Markdown</option></select></div>
+        </div>
+      </div>
+      <div class="dlg-foot"><button type="button" data-close>Cancel</button><button type="submit" class="main">${ico('plus', 'ico-sm')}Create &amp; open</button></div>
+    </form>
+  `);
+}
+
+function showNewTask(p) {
+  openDialog(`
+    <form id="newTaskForm" data-project="${esc(p)}">
+      <div class="dlg-head">
+        <div><p class="soft">${esc(p)}</p><h2 id="dt">Propose new task</h2></div>
+        <button type="button" class="icon ghost" data-close aria-label="Close">${ico('x')}</button>
+      </div>
+      <div class="dlg-body">
+        <div class="field"><label for="ntTitle">Task title</label><input type="text" id="ntTitle" required placeholder="e.g. Add webhook signature check"></div>
+        <div class="field"><label for="ntSpec">Requirement</label><input type="text" id="ntSpec" value="General: backlog"></div>
+        <div class="field"><label for="ntCat">Category</label><select id="ntCat">${CATS.map(c => `<option>${c}</option>`).join('')}</select></div>
+      </div>
+      <div class="dlg-foot"><button type="button" data-close>Cancel</button><button type="submit" class="main">${ico('plus', 'ico-sm')}Add to Proposed</button></div>
+    </form>
+  `);
+}
+
+function showInviteUser() {
+  openDialog(`
+    <form id="inviteForm">
+      <div class="dlg-head">
+        <div><p class="soft">User management</p><h2 id="dt">Invite team member</h2></div>
+        <button type="button" class="icon ghost" data-close aria-label="Close">${ico('x')}</button>
+      </div>
+      <div class="dlg-body">
+        <div class="field"><label for="iuName">Full name</label><input type="text" id="iuName" required placeholder="e.g. Samira Idrissi"></div>
+        <div class="field"><label for="iuEmail">Email</label><input type="email" id="iuEmail" required placeholder="samira@dotland.example"></div>
+        <div class="two" style="gap:12px">
+          <div class="field"><label for="iuRole">Role</label><select id="iuRole"><option>Reviewer</option><option>Maintainer</option><option>Admin</option><option>Viewer</option></select></div>
+          <div class="field"><label for="iuScope">Project scope</label><select id="iuScope"><option>All projects</option>${Object.keys(P).map(k => `<option>${esc(k)}</option>`).join('')}</select></div>
+        </div>
+      </div>
+      <div class="dlg-foot"><button type="button" data-close>Cancel</button><button type="submit" class="main">Send invite</button></div>
+    </form>
+  `);
+}
+
+function showRunLog(id) {
+  const r = RUNS.find(x => x.id === id);
+  if (!r) return;
+  openDialog(`
+    <div class="dlg-head">
+      <div><p class="soft">${esc(r.p)} · ${esc(r.agent)}</p><h2 id="dt">Run ${esc(r.id)}</h2></div>
+      <button class="icon ghost" data-close aria-label="Close">${ico('x')}</button>
+    </div>
+    <div class="dlg-body">
+      <dl class="kv"><dt>Status</dt><dd>${esc(r.status)}</dd><dt>Duration</dt><dd>${esc(r.duration)}</dd><dt>Tokens</dt><dd>${tok(r.tokens)}</dd><dt>Cost</dt><dd>${usd(r.cost)}</dd></dl>
+      <pre class="mono" style="background:var(--paper-alt);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;white-space:pre-wrap">${esc(r.log)}</pre>
+    </div>
+    <div class="dlg-foot"><button data-close class="main">Close</button></div>
+  `);
+}
+
+// Theme toggle
+function updateThemeBtn() {
+  const dark = document.documentElement.dataset.theme === 'dark' ||
+    (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  $('themeBtn').innerHTML = ico(dark ? 'sun' : 'moon');
+  $('themeBtn').title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+}
+$('themeBtn').onclick = () => {
+  const isDark = document.documentElement.dataset.theme === 'dark' ||
+    (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = isDark ? 'light' : 'dark';
+  updateThemeBtn();
+};
+
+// Mobile drawer
+$('menuBtn').onclick = () => document.body.classList.toggle('drawer-open');
+$('scrim').onclick = () => document.body.classList.remove('drawer-open');
+
+// Global clicks
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.task) showTask(+b.dataset.task);
+  else if (b.dataset.run) showRunLog(b.dataset.run);
+  else if (b.dataset.to) {
+    const t = T.find(x => x.id === +b.dataset.id);
+    if (t) {
+      t.state = b.dataset.to;
+      delete t.flag;
+      if ($('dlg').open) $('dlg').close();
+      toast(`Moved task #${t.id} to ${STATES[t.state]}`);
+      draw();
+    }
+  } else if ('newProject' in b.dataset) showNewProject();
+  else if (b.dataset.newTask) showNewTask(b.dataset.newTask);
+  else if ('inviteUser' in b.dataset) showInviteUser();
+  else if ('clearProject' in b.dataset) {
+    cur = '';
+    location.hash = '#/projects';
+    draw();
+  } else if (b.dataset.pview) {
+    projView = b.dataset.pview;
+    draw();
+  } else if (b.dataset.pfilter) {
+    projFilter = b.dataset.pfilter;
+    draw();
+  } else if (b.dataset.toastMsg) {
+    toast(b.dataset.toastMsg);
+  } else if ('close' in b.dataset) {
+    $('dlg').close();
+  }
 });
-$('pick').innerHTML='<option value="">All projects</option>'+Object.keys(P).map(k=>`<option>${k}</option>`).join('');
-$('pick').onchange=e=>{cur=e.target.value;const h=cur?`#/p/${cur}/overview`:'#/home';if(location.hash===h)draw();else location.hash=h};
-addEventListener('hashchange',()=>{draw();scrollTo(0,0);$('view').focus()});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'projSearch') {
+    projSearch = e.target.value;
+    const pos = e.target.selectionStart;
+    draw();
+    const el = $('projSearch');
+    if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.dataset.cfg) {
+    CONFIG[e.target.dataset.cfg] = e.target.checked;
+    toast('Preference updated');
+  } else if (e.target.dataset.routeCat) {
+    AGENT[e.target.dataset.routeCat] = e.target.value;
+    toast(`Routing ${e.target.dataset.routeCat} → ${e.target.value}`);
+  }
+});
+
+document.addEventListener('submit', e => {
+  if (e.target.id === 'newProjForm') {
+    e.preventDefault();
+    const slug = $('npSlug').value.trim().toLowerCase();
+    if (!slug || P[slug]) { toast('Choose a unique project slug'); return; }
+    P[slug] = {
+      about: $('npAbout').value.trim(),
+      repo: $('npRepo').value.trim() || `dotland/${slug}`,
+      specAdapter: $('npSpec').value,
+      status: 'Active',
+      tokens: [0, 0, 0, 0, 0, 0, 0],
+      spent: 0,
+      budget: Math.max(5, Number($('npBudget').value) || 40)
+    };
+    cur = slug;
+    $('dlg').close();
+    toast(`Created project ${slug}`);
+    location.hash = `#/p/${slug}/overview`;
+  } else if (e.target.id === 'newTaskForm') {
+    e.preventDefault();
+    const p = e.target.dataset.project;
+    const nextId = Math.max(...T.map(x => x.id)) + 1;
+    T.push({
+      id: nextId,
+      p,
+      cat: $('ntCat').value,
+      title: $('ntTitle').value.trim(),
+      state: 'proposed',
+      spec: $('ntSpec').value.trim() || 'General',
+      cost: 0
+    });
+    $('dlg').close();
+    toast(`Added task #${nextId} to Proposed`);
+    draw();
+  } else if (e.target.id === 'inviteForm') {
+    e.preventDefault();
+    USERS.push({
+      id: USERS.length + 1,
+      name: $('iuName').value.trim(),
+      email: $('iuEmail').value.trim(),
+      role: $('iuRole').value,
+      scope: $('iuScope').value,
+      status: 'Invited',
+      last: 'Never'
+    });
+    $('dlg').close();
+    toast('Invitation sent (sample data)');
+    draw();
+  } else if (e.target.id === 'projSettingsForm') {
+    e.preventDefault();
+    const p = e.target.dataset.project;
+    P[p].about = $('psAbout').value.trim();
+    P[p].repo = $('psRepo').value.trim();
+    P[p].budget = Math.max(5, Number($('psBudget').value) || 20);
+    P[p].specAdapter = $('psSpec').value;
+    toast(`Saved settings for ${p}`);
+    draw();
+  } else if (e.target.id === 'configForm') {
+    e.preventDefault();
+    CONFIG.workspace = $('cfgWs').value.trim();
+    CONFIG.budgetWarn = Math.min(100, Math.max(50, Number($('cfgWarn').value) || 80));
+    CONFIG.specAdapter = $('cfgSpec').value;
+    CONFIG.boardAdapter = $('cfgBoard').value;
+    CONFIG.executorAdapter = $('cfgExec').value;
+    toast('General config saved');
+    draw();
+  }
+});
+
+$('pick').onchange = e => {
+  cur = e.target.value;
+  const h = cur ? `#/p/${cur}/overview` : '#/home';
+  if (location.hash === h) draw(); else location.hash = h;
+};
+
+addEventListener('hashchange', () => {
+  draw();
+  scrollTo(0, 0);
+  $('view').focus();
+});
+
+updateThemeBtn();
 draw();
 }
 </script>
